@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 Wrapped • Interactive Digital Gift</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fraunces, Plus Jakarta Sans, Caveat, Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-display: 'Fraunces', serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-hand: 'Caveat', cursive;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background: radial-gradient(circle at 25% 15%, #231b38 0%, #0d0c14 55%, #060609 100%);
+      color: #ffffff;
+      height: 100dvh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .font-display { font-family: var(--font-display); }
+    .font-hand { font-family: var(--font-hand); }
+    .font-mono-retro { font-family: var(--font-mono); }
+
+    /* Mobile Story Shell */
+    .story-shell {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 430px;
+      background: #14131c;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 28px 80px -15px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.1);
+      transition: background 0.5s ease;
+    }
+
+    @media (min-width: 480px) {
+      .story-shell {
+        height: min(850px, 95dvh);
+        border-radius: 34px;
+      }
+    }
+
+    /* Theme Modifier Overlays */
+    .theme-y2k .story-shell, .story-shell.theme-y2k {
+      font-family: var(--font-mono);
+    }
+    .theme-scrapbook .story-shell, .story-shell.theme-scrapbook {
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    /* Animated Slide Entry */
+    @keyframes slidePopIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .slide-enter {
+      animation: slidePopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-active {
+      animation: spinSlow 3.5s linear infinite;
+    }
+    .spin-paused {
+      animation-play-state: paused;
+    }
+
+    /* Aura Mesh Orb */
+    @keyframes auraShift {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%; }
+      33% { transform: translate(8px, -10px) scale(1.07) rotate(120deg); border-radius: 55% 45% 40% 60% / 60% 50% 40% 50%; }
+      66% { transform: translate(-8px, 6px) scale(0.95) rotate(240deg); border-radius: 40% 60% 55% 45% / 45% 60% 50% 40%; }
+      100% { transform: translate(0, 0) scale(1) rotate(360deg); border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%; }
+    }
+    .aura-orb {
+      animation: auraShift 8s ease-in-out infinite;
+      filter: blur(2px);
+    }
+
+    /* Shake Animation for Password Error */
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shakeError 0.4s ease-in-out;
+    }
+
+    /* Washi Tape Effect */
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 100px;
+      height: 24px;
+      background: rgba(253, 224, 71, 0.85);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+      z-index: 15;
+    }
+
+    /* Postage Stamp Frame */
+    .stamp-frame {
+      background: #fffdf9;
+      padding: 12px;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.2);
+      border: 3px dashed #fb7185;
+      border-radius: 18px;
+    }
+
+    /* Receipt Zigzag Bottom */
+    .receipt-card {
+      background: #fffef9;
+      color: #1f2937;
+      position: relative;
+      box-shadow: 0 18px 35px rgba(0,0,0,0.25);
+    }
+    .receipt-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -9px;
+      height: 9px;
+      background: linear-gradient(135deg, #fffef9 50%, transparent 50%),
+                  linear-gradient(225deg, #fffef9 50%, transparent 50%);
+      background-size: 16px 9px;
+    }
+
+    /* Notebook Lined Paper */
+    .notebook-paper {
+      background-color: #fffbeb;
+      background-image: linear-gradient(#fde68a 1px, transparent 1px);
+      background-size: 100% 25px;
+      border-left: 3px solid #f87171;
+    }
+
+    /* Custom Scrollbar */
+    .custom-scroll::-webkit-scrollbar { width: 5px; }
+    .custom-scroll::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 99px; }
+
+    /* Confetti Particle */
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(460px) rotate(720deg) scale(0.6); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      pointer-events: none;
+      z-index: 60;
+      animation: confettiFall 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Main Mobile Story Container -->
+  <div id="storyShell" class="story-shell">
+
+    <!-- Password Lock Screen Overlay -->
+    <div id="lockScreen" class="absolute inset-0 z-50 flex flex-col justify-between p-6 text-center transition-all duration-500" style="background: linear-gradient(155deg, #1a103c 0%, #3b0764 48%, #831843 100%);">
+      <div class="pt-2 flex justify-center">
+        <span class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-amber-300 text-[10px] font-extrabold tracking-widest uppercase">
+          🔒 Private Time Capsule
+        </span>
+      </div>
+
+      <div class="my-auto space-y-4 max-w-[300px] mx-auto w-full">
+        <div class="w-16 h-16 rounded-3xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-3xl mx-auto shadow-2xl animate-float">
+          🎁
+        </div>
+        <div>
+          <h1 id="lockTitle" class="font-display text-3xl font-black text-white leading-tight">For BESTIE</h1>
+          <p id="lockSub" class="text-xs text-white/80 mt-1.5 leading-relaxed">
+            Enter your secret passcode to unlock your 2026 Wrapped memory capsule.
+          </p>
+        </div>
+
+        <form id="lockForm" class="space-y-2.5 pt-1">
+          <input id="lockInput" type="password" placeholder="Enter passcode..." autocomplete="off" class="w-full bg-black/35 border border-white/25 rounded-2xl px-4 py-3 text-center text-white font-mono-retro text-sm tracking-widest placeholder:text-white/40 placeholder:tracking-normal focus:outline-none focus:border-rose-300" />
+          <button type="submit" class="w-full py-3.5 rounded-2xl bg-white text-zinc-950 font-extrabold text-xs uppercase tracking-wider shadow-xl hover:bg-rose-50 active:scale-[0.98] transition">
+            Unlock Capsule ✨
+          </button>
+          <p id="lockErrorMsg" class="text-[11px] font-bold text-amber-300 min-h-[16px]"></p>
+        </form>
+        <p class="text-[10px] text-white/45">Default passcode: 2026</p>
+      </div>
+
+      <div class="pb-1 text-[10px] text-white/60 font-medium">
+        All rights reserved • Designed by <a href="https://peakreachagency.in" target="_blank" rel="noopener noreferrer" class="text-amber-300 font-bold hover:underline">peakreachagency.in</a>
+      </div>
+    </div>
+
+    <!-- Top Progress Bars & Header Controls -->
+    <div class="relative z-30 pt-3 px-3 pb-2 bg-gradient-to-b from-black/60 via-black/25 to-transparent">
+      <!-- 21 Segmented Progress Bars -->
+      <div id="progressContainer" class="flex gap-[3px] w-full mb-2.5"></div>
+
+      <!-- Header Controls -->
+      <div class="flex items-center justify-between gap-1.5">
+        <!-- Recipient Pill -->
+        <div class="flex items-center gap-1.5 bg-black/40 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-full min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span id="headerBadge" class="text-[10px] font-extrabold tracking-wider uppercase text-white/95 truncate">
+            2026 WRAPPED
+          </span>
+        </div>
+
+        <!-- Right Action Buttons -->
+        <div class="flex items-center gap-1 shrink-0">
+          <!-- Theme Switcher Pill -->
+          <button id="themeCycleBtn" title="Switch Theme (Pastel / Y2K / Scrapbook)" class="px-2 h-7 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/15 text-[10px] font-bold uppercase tracking-wider text-amber-200 transition active:scale-95">
+            Pastel
+          </button>
+
+          <!-- Pause / Play Toggle -->
+          <button id="pauseBtn" title="Pause / Resume" class="w-7 h-7 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-white transition active:scale-90">
+            <svg id="pauseIcon" class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+            </svg>
+          </button>
+
+          <!-- Spinning Vinyl Music Toggle -->
+          <button id="musicBtn" title="Toggle Ambient Music" class="relative w-7 h-7 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center transition active:scale-90">
+            <div id="vinylDisc" class="w-5 h-5 rounded-full bg-gradient-to-tr from-zinc-900 via-zinc-700 to-zinc-900 border border-white/30 flex items-center justify-center spin-active spin-paused">
+              <div class="w-1.5 h-1.5 rounded-full bg-rose-400"></div>
+            </div>
+            <span id="musicMuteSlash" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <span class="w-5 h-0.5 bg-rose-400 rotate-45 rounded-full"></span>
+            </span>
+          </button>
+
+          <!-- Customize Gift Button -->
+          <button id="openCustomizerBtn" title="Customize Photos & Text" class="px-2.5 h-7 rounded-full bg-white text-zinc-950 font-extrabold text-[11px] flex items-center gap-1 shadow-md hover:bg-rose-50 transition active:scale-95">
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/>
+            </svg>
+            <span>Edit</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tap Navigation Zones -->
+    <div id="tapPrev" class="absolute inset-y-16 left-0 w-[28%] z-20 cursor-pointer" aria-label="Previous slide"></div>
+    <div id="tapNext" class="absolute inset-y-16 right-0 w-[28%] z-20 cursor-pointer" aria-label="Next slide"></div>
+
+    <!-- Dynamic Slide Stage -->
+    <main id="slideStage" class="relative flex-1 w-full h-full flex flex-col justify-between px-5 pb-2 pt-1 overflow-hidden z-10"></main>
+
+    <!-- Bottom Slide Indicator & Agency Credit -->
+    <div class="relative z-30 pb-2.5 px-5 flex flex-col items-center gap-1 text-[10px] font-semibold text-white/65">
+      <div class="w-full flex items-center justify-between pointer-events-none">
+        <span id="slideCounter">01 / 21</span>
+        <span>Tap sides or swipe • Arrows work too</span>
+      </div>
+      <div class="text-[10px] text-white/55 pointer-events-auto">
+        All rights reserved • Designed by <a href="https://peakreachagency.in" target="_blank" rel="noopener noreferrer" class="text-amber-300 font-bold hover:underline">peakreachagency.in</a>
+      </div>
+    </div>
+
+    <!-- Confetti Particle Layer -->
+    <div id="confettiLayer" class="absolute inset-0 pointer-events-none overflow-hidden z-50"></div>
+
+    <!-- Secret Letter Modal -->
+    <div id="letterModal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-5">
+      <div class="relative w-full max-w-[355px] bg-[#fffdf7] text-zinc-800 rounded-3xl p-6 shadow-2xl border-2 border-rose-200 slide-enter">
+        <div class="w-12 h-12 rounded-full bg-rose-500 text-white flex items-center justify-center shadow-lg mx-auto -mt-11 mb-3 border-4 border-[#fffdf7]">
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+        <h3 id="letterModalTitle" class="font-display text-xl font-black text-center text-rose-600 mb-0.5">A Note For You</h3>
+        <p id="letterFromLine" class="text-[10px] uppercase tracking-widest text-center text-zinc-400 font-bold mb-3">From Your Favorite Person • 2026</p>
+
+        <div id="letterBodyText" class="font-hand text-2xl leading-snug text-zinc-700 bg-rose-50/75 p-4 rounded-2xl border border-rose-100 max-h-[250px] overflow-y-auto custom-scroll whitespace-pre-line"></div>
+
+        <div class="mt-4 flex gap-2">
+          <button id="burstHeartsBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold text-xs transition active:scale-95">
+            Send Hearts ♥
+          </button>
+          <button id="closeLetterBtn" class="flex-1 py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs transition active:scale-95">
+            Close Note
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customizer Drawer / Modal -->
+    <div id="customizerModal" class="hidden absolute inset-0 z-50 bg-zinc-950/95 backdrop-blur-xl flex flex-col">
+      <div class="px-4 py-3.5 border-b border-white/10 flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-display text-base font-bold text-white">Customize Entire Gift</h2>
+          <p class="text-[11px] text-zinc-400">Every title, password & photo is editable</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="copyConfigBtn" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] transition">
+            Copy JSON
+          </button>
+          <button id="closeCustomizerBtn" class="px-3.5 py-1.5 rounded-full bg-emerald-400 text-zinc-950 font-extrabold text-[11px] shadow-lg hover:bg-emerald-300 transition">
+            Done
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 space-y-4 custom-scroll text-sm">
+        <!-- 1. Access Password, Names & Year -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">1. Password, Names & Year</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Access Password</label>
+              <input id="inputPassword" type="text" placeholder="2026" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs font-mono-retro focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Year Label</label>
+              <input id="inputYear" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs focus:outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Recipient Name</label>
+              <input id="inputRecipient" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Your Name (Sender)</label>
+              <input id="inputSender" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs focus:outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. First Page (Intro Cover Slide Titles) -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-pink-400">2. First Page (Intro Cover)</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Top Eyebrow Tag</label>
+              <input id="inputIntroEyebrow" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Edition Badge</label>
+              <input id="inputIntroBadge" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Line 1 (e.g. 365 days.)</label>
+              <input id="inputIntroLine1" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Line 2 (e.g. 12 chapters.)</label>
+              <input id="inputIntroLine2" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Line 3 (e.g. 1 favorite)</label>
+              <input id="inputIntroLine3" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Line 4 (e.g. human.)</label>
+              <input id="inputIntroLine4" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Intro Subtext</label>
+              <input id="inputIntroSub" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Start Button Text</label>
+              <input id="inputIntroBtn" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. By The Numbers (Editable Titles + Numbers) -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">3. By The Numbers (Titles & Values)</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Section Tag</label>
+              <input id="inputStatsTag" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Slide Heading</label>
+              <input id="inputStatsHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+          <!-- Stat 1 -->
+          <div class="bg-zinc-900/70 p-2.5 rounded-xl space-y-1.5 border border-white/5">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="inputStatMsgsTitle" type="text" placeholder="Stat 1 Title" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs font-bold" />
+              <input id="inputStatMsgs" type="number" placeholder="Number" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs" />
+            </div>
+            <input id="inputStatMsgsSub" type="text" placeholder="Stat 1 Subtitle" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-zinc-300 text-[11px]" />
+          </div>
+          <!-- Stat 2 -->
+          <div class="bg-zinc-900/70 p-2.5 rounded-xl space-y-1.5 border border-white/5">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="inputStatReelsTitle" type="text" placeholder="Stat 2 Title" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs font-bold" />
+              <input id="inputStatReels" type="number" placeholder="Number" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs" />
+            </div>
+            <input id="inputStatReelsSub" type="text" placeholder="Stat 2 Subtitle" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-zinc-300 text-[11px]" />
+          </div>
+          <!-- Stat 3 -->
+          <div class="bg-zinc-900/70 p-2.5 rounded-xl space-y-1.5 border border-white/5">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="inputStatLaughsTitle" type="text" placeholder="Stat 3 Title" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs font-bold" />
+              <input id="inputStatLaughs" type="number" placeholder="Number" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs" />
+            </div>
+            <input id="inputStatLaughsSub" type="text" placeholder="Stat 3 Subtitle" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-zinc-300 text-[11px]" />
+          </div>
+        </div>
+
+        <!-- 4. All Slide Headings, Vibe, Wheel, Aura, Mixtape & Awards -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">4. Slide Titles, Aura & Soundtrack</h3>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Vibe Slide Heading</label>
+              <input id="inputVibeHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Vibe Label</label>
+              <input id="inputVibeLabel" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Wheel Slide Heading</label>
+              <input id="inputWheelHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Aura Slide Heading</label>
+              <input id="inputAuraHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Aura Persona Title</label>
+              <input id="inputAuraTitle" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Aura Subtitle</label>
+              <input id="inputAuraSub" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Mixtape Slide Heading</label>
+              <input id="inputSoundtrackHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Cassette Song Title</label>
+              <input id="inputSongTitle" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Artist Name</label>
+              <input id="inputSongArtist" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Optional MP3 Audio URL</label>
+              <input id="inputSongUrl" type="text" placeholder="https://...mp3 (optional)" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">Awards Slide Heading</label>
+              <input id="inputAwardsHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 mb-1">2027 Wish Jar Heading</label>
+              <input id="inputWishesHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Coupon Wheel Prizes -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">5. Spin-The-Wheel Coupons (6)</h3>
+          <div id="wheelPrizesEditor" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- 6. Secret Finale Letter -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">6. Secret Finale Letter</h3>
+          <input id="inputLetterTitle" type="text" placeholder="Letter Modal Heading" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs font-bold" />
+          <textarea id="inputLetter" rows="4" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-rose-400"></textarea>
+        </div>
+
+        <!-- 7. Jan - Dec Memories -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-purple-300">7. Jan – Dec Memories</h3>
+            <span class="text-[10px] text-zinc-400">Upload photo or paste URL</span>
+          </div>
+          <div id="monthEditorList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="pt-1 pb-4">
+          <button id="resetConfigBtn" class="w-full py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 font-bold text-xs transition">
+            Reset All Edits to Default
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     *  SINGLE-BLOCK CLIENT CONFIGURATION (DEFAULT_APP_CONFIG)
+     *  Edit any value below to quickly spin up a custom client gift!
+     * =========================================================================
+     */
+    function createArtSvg(bg1, bg2, accent, motifSvg, label) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="${accent}" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="500" height="500" fill="url(#g)"/>
+        <circle cx="250" cy="230" r="210" fill="url(#glow)"/>
+        <g transform="translate(250,225)">${motifSvg}</g>
+        <rect x="130" y="405" width="240" height="36" rx="18" fill="rgba(255,255,255,0.22)"/>
+        <text x="250" y="429" font-family="sans-serif" font-weight="700" font-size="15" fill="#ffffff" text-anchor="middle" letter-spacing="2">${label}</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_APP_CONFIG = {
+      accessPassword: "2026",
+      recipient: "BESTIE",
+      sender: "YOUR FAVORITE HUMAN",
+      year: "2026",
+      theme: "pastel", // 'pastel' | 'y2k' | 'scrapbook'
+
+      intro: {
+        eyebrow: "Year In Review",
+        badge: "OFFICIAL 2026 EDITION",
+        line1: "365 days.",
+        line2: "12 chapters.",
+        line3: "1 favorite",
+        line4: "human.",
+        subtext: "I made a little interactive time capsule of our favorite memories from 2026,",
+        ctaText: "Tap to Unwrap 2026"
+      },
+
+      stats: {
+        tag: "The Receipts",
+        heading: "2026 By The Numbers",
+        messagesTitle: "Texts & Voice Notes",
+        messages: 3420,
+        messagesSub: "80% starting with \"okay listen to this\"",
+        reelsTitle: "Reels & TikToks Sent",
+        reels: 148,
+        reelsSub: "Our primary love language at 1:30 AM",
+        laughsTitle: "Uncontrollable Laughs",
+        laughs: 999,
+        laughsSub: "Zero explanation needed, just one look"
+      },
+
+      vibeMeter: {
+        tag: "Compatibility Scan",
+        heading: "Vibe & Chaos Meter",
+        basePercent: 94,
+        label: "Elite Duo Synergy",
+        boostMessage: "110% CERTIFIED SOULMATE ENERGY! Unmatched chaotic comfort."
+      },
+
+      wheelHeading: "Spin Your 2026 Voucher",
+      wheelPrizes: [
+        "Free Coffee / Boba",
+        "Late Night Drive",
+        "You Pick The Movie",
+        "Unlimited Snacks",
+        "No-Questions Favor",
+        "Dinner On Me"
+      ],
+
+      aura: {
+        tag: "2026 Energy Reading",
+        heading: "Our 2026 Aura",
+        title: "Chaotic Comfort",
+        subtitle: "60% unhinged humor • 40% emotional safe space",
+        desc: "Whether we were crying laughing over nothing or having 2 AM life talks, you made every ordinary day feel effortless."
+      },
+
+      soundtrack: {
+        tag: "Soundtrack of 2026",
+        heading: "Our Mixtape",
+        songTitle: "Golden Hour & Late Drives",
+        artist: "Our 2026 Mixtape",
+        note: "Every time this plays, I immediately think of windows down and zero stress.",
+        audioUrl: "" // Optional direct .mp3 link; falls back to built-in Web Audio melody
+      },
+
+      awardsHeading: "Top Core Awards",
+      awards: [
+        { rank: "#1", emoji: "😂", title: "Best Unhinged Laughs", subtitle: "Played 1,420 times • Zero context needed" },
+        { rank: "#2", emoji: "🧋", title: "Emergency Snack Runs", subtitle: "Played 89 times • Always worth the detour" },
+        { rank: "#3", emoji: "📱", title: "2 AM Voice Note Rants", subtitle: "Played 312 times • Podcast-length episodes" }
+      ],
+
+      wishesHeading: "2027 Wish Jar",
+      wishes2027: [
+        { emoji: "✈️", title: "Spontaneous Weekend Trip", detail: "No overplanning—just packing a bag and going." },
+        { emoji: "🍜", title: "Try 10 New Food Spots", detail: "Official Michelin-style rating sheet included." },
+        { emoji: "📸", title: "More Disposable Camera Pics", detail: "Capturing the messy, candid moments." },
+        { emoji: "🎉", title: "Celebrate Every Tiny Win", detail: "Because you deserve flowers all year long." }
+      ],
+
+      highlights: [
+        "Midnight snack runs & unhinged voice notes",
+        "Surviving chaotic deadlines together",
+        "Laughing until our stomachs hurt",
+        "Being each other's #1 hype person"
+      ],
+
+      letterTitle: "A Note For You",
+      secretLetter: "Happy end of 2026!\n\nLooking back at all these snapshots, my favorite part of this entire year wasn't any single event—it was just getting to do life alongside you.\n\nThank you for every laugh, every check-in text, and for always showing up. Here's to making 2027 even sweeter!",
+
+      months: [
+        {
+          id: "jan",
+          month: "January",
+          tag: "01 • POLAROID ARCHIVE",
+          title: "Cozy Beginnings",
+          caption: "Hot coffee, cold mornings & swearing this was gonna be our most organized year yet.",
+          date: "JAN 14, 2026",
+          image: createArtSvg("#1e3a8a", "#3b82f6", "#93c5fd", `<circle cx="0" cy="-10" r="65" fill="#fff" opacity="0.9"/><path d="M-35 20 Q0 55 35 20" stroke="#1e3a8a" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="-22" cy="-20" r="7" fill="#1e3a8a"/><circle cx="22" cy="-20" r="7" fill="#1e3a8a"/>`, "COZY VIBES")
+        },
+        {
+          id: "feb",
+          month: "February",
+          tag: "02 • LOVE POSTCARD",
+          title: "Full Heart Energy",
+          caption: "Overpriced pastries, shared playlists, and zero chill when it came to dessert.",
+          date: "FEB 14, 2026",
+          image: createArtSvg("#be123c", "#fb7185", "#ffe4e6", `<path d="M0 55 C-90 -10 -55 -85 0 -35 C55 -85 90 -10 0 55 Z" fill="#fff"/><circle cx="-65" cy="-50" r="12" fill="#fde047"/>`, "SWEETEST MONTH")
+        },
+        {
+          id: "mar",
+          month: "March",
+          tag: "03 • 35MM FILM STRIP",
+          title: "Main Character Walks",
+          caption: "Golden afternoon walks where 10 minutes turned into 2 hours of catching up.",
+          date: "MAR 22, 2026",
+          image: createArtSvg("#065f46", "#34d399", "#fef08a", `<circle cx="0" cy="0" r="28" fill="#facc15"/><circle cx="0" cy="-48" r="24" fill="#fff"/><circle cx="46" cy="-15" r="24" fill="#fff"/><circle cx="29" cy="40" r="24" fill="#fff"/><circle cx="-29" cy="40" r="24" fill="#fff"/><circle cx="-46" cy="-15" r="24" fill="#fff"/>`, "35MM MEMORIES")
+        },
+        {
+          id: "apr",
+          month: "April",
+          tag: "04 • SCRATCH TO REVEAL",
+          title: "Plot Twist Era",
+          caption: "Spontaneous plans that had no business working out as well as they did!",
+          date: "APR 18, 2026",
+          image: createArtSvg("#6d28d9", "#c084fc", "#fde047", `<polygon points="0,-75 22,-22 78,-22 33,12 50,66 0,34 -50,66 -33,12 -78,-22 -22,-22" fill="#fde047"/>`, "UNLOCKED!")
+        },
+        {
+          id: "may",
+          month: "May",
+          tag: "05 • PRESSED SCRAPBOOK",
+          title: "Chasing Sunsets",
+          caption: "Windows down, volume all the way up, singing every lyric slightly off-key.",
+          date: "MAY 29, 2026",
+          image: createArtSvg("#c2410c", "#fb923c", "#fef08a", `<circle cx="0" cy="10" r="68" fill="#fef08a"/><rect x="-110" y="25" width="220" height="55" rx="12" fill="#7c2d12" opacity="0.85"/>`, "GOLDEN HOUR")
+        },
+        {
+          id: "jun",
+          month: "June",
+          tag: "06 • GUESS THE MEMORY",
+          title: "Peak Comedy Duo",
+          caption: "We laughed so hard at our own jokes that we forgot what the original story was.",
+          date: "JUN 19, 2026",
+          quizQuestion: "What was our peak June moment?",
+          quizA: "3-hour yap session over iced coffee",
+          quizB: "Sending memes across the same room",
+          image: createArtSvg("#0369a1", "#38bdf8", "#bae6fd", `<rect x="-65" y="-55" width="130" height="110" rx="28" fill="#fff"/><circle cx="-25" cy="-12" r="9" fill="#0369a1"/><circle cx="25" cy="-12" r="9" fill="#0369a1"/><path d="M-30 18 Q0 46 30 18 Z" fill="#fb7185"/>`, "CORE COMEDY")
+        },
+        {
+          id: "jul",
+          month: "July",
+          tag: "07 • THERMAL RECEIPT",
+          title: "Late Night Food Run",
+          caption: "Listening to the rain outside while rating snacks like Michelin judges.",
+          date: "JUL 11, 2026",
+          image: createArtSvg("#1e293b", "#475569", "#38bdf8", `<path d="M-65 10 A40 40 0 0 1 -15 -35 A50 50 0 0 1 70 10 Z" fill="#fff"/><line x1="-35" y1="30" x2="-45" y2="58" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/><line x1="0" y1="30" x2="-10" y2="58" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/><line x1="35" y1="30" x2="25" y2="58" stroke="#38bdf8" stroke-width="7" stroke-linecap="round"/>`, "VIBES: PRICELESS")
+        },
+        {
+          id: "aug",
+          month: "August",
+          tag: "08 • Y2K DIGICAM",
+          title: "Flash Photography Only",
+          caption: "Blurry flash photos at 11:42 PM that somehow captured the exact vibe.",
+          date: "AUG 24, 2026",
+          image: createArtSvg("#18181b", "#3f3f46", "#34d399", `<rect x="-75" y="-50" width="150" height="100" rx="18" fill="#27272a" stroke="#34d399" stroke-width="6"/><circle cx="0" cy="0" r="30" fill="#18181b" stroke="#fff" stroke-width="6"/><circle cx="48" cy="-28" r="8" fill="#fb7185"/>`, "REC • 2026")
+        },
+        {
+          id: "sep",
+          month: "September",
+          tag: "09 • ZINE STICKY NOTE",
+          title: "Deep Talks & Tea",
+          caption: "Solving 90% of the world's problems from our favorite hangout spot.",
+          date: "SEP 16, 2026",
+          image: createArtSvg("#92400e", "#d97706", "#fde68a", `<path d="M0 -65 C55 -30 55 35 0 65 C-55 35 -55 -30 0 -65 Z" fill="#fef3c7"/><line x1="0" y1="-65" x2="0" y2="75" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>`, "ZINE NOTES")
+        },
+        {
+          id: "oct",
+          month: "October",
+          tag: "10 • BOARDING PASS",
+          title: "Late Night Chaos",
+          caption: "Questionable sleep schedules, spooky movie marathons, and elite snack runs.",
+          date: "OCT 31, 2026",
+          image: createArtSvg("#2e1065", "#581c87", "#e879f9", `<path d="M-45 50 L-45 -10 A45 45 0 0 1 45 -10 L45 50 L25 35 L0 50 L-25 35 Z" fill="#fff"/><circle cx="-16" cy="-10" r="7" fill="#2e1065"/><circle cx="16" cy="-10" r="7" fill="#2e1065"/>`, "FIRST CLASS")
+        },
+        {
+          id: "nov",
+          month: "November",
+          tag: "11 • DREAMY CLOUD",
+          title: "My Safe Space",
+          caption: "A reminder that having you in my corner was easily my biggest flex of 2026.",
+          date: "NOV 21, 2026",
+          image: createArtSvg("#881337", "#e11d48", "#fecdd3", `<rect x="-70" y="-45" width="140" height="90" rx="14" fill="#fff1f2"/><path d="M-70 -45 L0 8 L70 -45" fill="none" stroke="#e11d48" stroke-width="6" stroke-linejoin="round"/>`, "SAFE SPACE")
+        },
+        {
+          id: "dec",
+          month: "December",
+          tag: "12 • GOLDEN FINALE",
+          title: "Wrapping Up 2026",
+          caption: "Fairy lights, year-end nostalgia, and already planning what we're doing next year.",
+          date: "DEC 31, 2026",
+          image: createArtSvg("#064e3b", "#059669", "#fde047", `<polygon points="0,-72 18,-20 72,-20 28,12 45,65 0,32 -45,65 -28,12 -72,-20 -18,-20" fill="#fde047"/><circle cx="0" cy="0" r="14" fill="#fff"/>`, "CHEERS TO US")
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "wrapped_2026_gift_config_v3";
+    let APP_CONFIG = JSON.parse(JSON.stringify(DEFAULT_APP_CONFIG));
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        APP_CONFIG = {
+          ...APP_CONFIG,
+          ...parsed,
+          intro: { ...APP_CONFIG.intro, ...(parsed.intro || {}) },
+          stats: { ...APP_CONFIG.stats, ...(parsed.stats || {}) },
+          vibeMeter: { ...APP_CONFIG.vibeMeter, ...(parsed.vibeMeter || {}) },
+          aura: { ...APP_CONFIG.aura, ...(parsed.aura || {}) },
+          soundtrack: { ...APP_CONFIG.soundtrack, ...(parsed.soundtrack || {}) }
+        };
+      }
+    } catch (e) {
+      console.warn("Could not load saved config:", e);
+    }
+
+    function persistConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(APP_CONFIG));
+      } catch (e) {
+        console.warn("Storage quota warning:", e);
+      }
+    }
+
+    const TOTAL_SLIDES = 21;
+    const SLIDE_DURATION = 6500;
+
+    let isUnlocked = false;
+    let currentSlide = 0;
+    let isPaused = false;
+    let slideStartTime = performance.now();
+    let elapsedBeforePause = 0;
+
+    let vibeBoosted = false;
+    let aprilScratched = false;
+    let juneQuizAnswer = null;
+    let wheelRotation = 0;
+    let isWheelSpinning = false;
+    let wonCoupon = null;
+    let openedWishes = [false, false, false, false];
+
+    let audioCtx = null;
+    let isMusicPlaying = false;
+    let musicInterval = null;
+    let customAudioEl = null;
+    const melodyNotes = [523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 587.33, 739.99, 880.00, 739.99];
+    let noteIndex = 0;
+
+    function startMusicAuto() {
+      if (isMusicPlaying) return;
+      const disc = document.getElementById("vinylDisc");
+      const slash = document.getElementById("musicMuteSlash");
+      isMusicPlaying = true;
+      disc.classList.remove("spin-paused");
+      slash.classList.add("hidden");
+
+      if (APP_CONFIG.soundtrack.audioUrl && APP_CONFIG.soundtrack.audioUrl.trim() !== "") {
+        if (!customAudioEl) {
+          customAudioEl = new Audio(APP_CONFIG.soundtrack.audioUrl.trim());
+          customAudioEl.loop = true;
+        }
+        customAudioEl.play().catch(() => startSynthMelody());
+      } else {
+        startSynthMelody();
+      }
+      if (currentSlide === 17) renderSlide(17);
+    }
+
+    function toggleMusic() {
+      const disc = document.getElementById("vinylDisc");
+      const slash = document.getElementById("musicMuteSlash");
+
+      if (!isMusicPlaying) {
+        startMusicAuto();
+      } else {
+        isMusicPlaying = false;
+        disc.classList.add("spin-paused");
+        slash.classList.remove("hidden");
+        clearInterval(musicInterval);
+        if (customAudioEl) customAudioEl.pause();
+        if (currentSlide === 17) renderSlide(17);
+      }
+    }
+
+    function startSynthMelody() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      playMusicBoxNote();
+      clearInterval(musicInterval);
+      musicInterval = setInterval(playMusicBoxNote, 650);
+    }
+
+    function playMusicBoxNote() {
+      if (!audioCtx || !isMusicPlaying) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(melodyNotes[noteIndex % melodyNotes.length], now);
+      noteIndex++;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.15);
+    }
+
+    function updateLockScreenUI() {
+      document.getElementById("lockTitle").textContent = `For ${APP_CONFIG.recipient}`;
+      document.getElementById("lockSub").textContent = `Enter your secret passcode to unlock your ${APP_CONFIG.year} Wrapped memory capsule.`;
+    }
+
+    document.getElementById("lockForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("lockInput");
+      const err = document.getElementById("lockErrorMsg");
+      const entered = input.value.trim();
+      const expected = (APP_CONFIG.accessPassword || "2026").trim();
+
+      if (entered === expected) {
+        isUnlocked = true;
+        err.textContent = "";
+        const lockEl = document.getElementById("lockScreen");
+        lockEl.style.opacity = "0";
+        lockEl.style.transform = "scale(1.04)";
+        lockEl.style.pointerEvents = "none";
+        slideStartTime = performance.now();
+        triggerBurst("hearts", 28);
+        startMusicAuto();
+      } else {
+        err.textContent = "Wrong passcode — try again! 💫";
+        input.classList.remove("animate-shake");
+        void input.offsetWidth;
+        input.classList.add("animate-shake");
+      }
+    });
+
+    const THEMES = ["pastel", "y2k", "scrapbook"];
+    function applyThemeClass() {
+      const shell = document.getElementById("storyShell");
+      const btn = document.getElementById("themeCycleBtn");
+      shell.classList.remove("theme-pastel", "theme-y2k", "theme-scrapbook");
+      shell.classList.add(`theme-${APP_CONFIG.theme}`);
+      btn.textContent = APP_CONFIG.theme.toUpperCase();
+    }
+
+    document.getElementById("themeCycleBtn").addEventListener("click", () => {
+      const nextIdx = (THEMES.indexOf(APP_CONFIG.theme) + 1) % THEMES.length;
+      APP_CONFIG.theme = THEMES[nextIdx];
+      persistConfig();
+      applyThemeClass();
+      renderSlide(currentSlide);
+    });
+
+    function triggerBurst(type = "confetti", count = 26) {
+      const layer = document.getElementById("confettiLayer");
+      const colors = ["#fb7185", "#34d399", "#fbbf24", "#60a5fa", "#c084fc", "#f472b6"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = Math.random() * 94 + "%";
+        el.style.top = (Math.random() * 18 - 10) + "%";
+        el.style.animationDuration = (1.6 + Math.random() * 1.1) + "s";
+        el.style.animationDelay = (Math.random() * 0.2) + "s";
+
+        if (type === "hearts") {
+          el.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="${colors[i % colors.length]}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+        } else {
+          el.style.width = (7 + Math.random() * 6) + "px";
+          el.style.height = (7 + Math.random() * 6) + "px";
+          el.style.backgroundColor = colors[i % colors.length];
+          el.style.borderRadius = i % 2 === 0 ? "50%" : "2px";
+        }
+        layer.appendChild(el);
+        setTimeout(() => el.remove(), 2900);
+      }
+    }
+
+    function initProgressBars() {
+      const container = document.getElementById("progressContainer");
+      container.innerHTML = "";
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const track = document.createElement("button");
+        track.type = "button";
+        track.setAttribute("aria-label", `Jump to slide ${i + 1}`);
+        track.className = "flex-1 h-1.5 py-0.5 cursor-pointer group focus:outline-none";
+        track.onclick = (e) => {
+          e.stopPropagation();
+          goToSlide(i);
+        };
+        const bar = document.createElement("div");
+        bar.className = "w-full h-1 bg-white/25 rounded-full overflow-hidden group-hover:bg-white/40 transition";
+        const fill = document.createElement("div");
+        fill.id = `progFill-${i}`;
+        fill.className = "h-full bg-white rounded-full";
+        fill.style.width = i < currentSlide ? "100%" : "0%";
+        bar.appendChild(fill);
+        track.appendChild(bar);
+        container.appendChild(track);
+      }
+    }
+
+    function updateProgressVisuals(fraction = 0) {
+      for (let i = 0; i < TOTAL_SLIDES; i++) {
+        const fill = document.getElementById(`progFill-${i}`);
+        if (!fill) continue;
+        if (i < currentSlide) fill.style.width = "100%";
+        else if (i > currentSlide) fill.style.width = "0%";
+        else fill.style.width = `${Math.min(100, Math.max(0, fraction * 100))}%`;
+      }
+    }
+
+    function animateCounters() {
+      document.querySelectorAll("[data-count-target]").forEach(el => {
+        const target = parseInt(el.getAttribute("data-count-target"), 10);
+        const duration = 1000;
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString();
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    function setupScratchCanvas() {
+      const canvas = document.getElementById("aprilScratchCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width || 270;
+      canvas.height = rect.height || 240;
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#c084fc");
+      grad.addColorStop(0.5, "#f472b6");
+      grad.addColorStop(1, "#fbbf24");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "rgba(255,255,255,0.95)";
+      ctx.font = "bold 15px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("RUB TO REVEAL APRIL", canvas.width / 2, canvas.height / 2 - 6);
+      ctx.font = "600 11px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.fillText("Swipe finger or mouse across card", canvas.width / 2, canvas.height / 2 + 15);
+
+      let scratching = false;
+      function scratchAt(clientX, clientY) {
+        const bounds = canvas.getBoundingClientRect();
+        const x = clientX - bounds.left;
+        const y = clientY - bounds.top;
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(x, y, 26, 0, Math.PI * 2);
+        ctx.fill();
+        aprilScratched = true;
+      }
+
+      canvas.addEventListener("pointerdown", (e) => { e.stopPropagation(); scratching = true; scratchAt(e.clientX, e.clientY); });
+      canvas.addEventListener("pointermove", (e) => { if (!scratching) return; e.stopPropagation(); scratchAt(e.clientX, e.clientY); });
+      window.addEventListener("pointerup", () => { scratching = false; });
+    }
+
+    function buildWheelSvg(prizes) {
+      const colors = ["#fb7185", "#fbbf24", "#34d399", "#60a5fa", "#c084fc", "#f472b6"];
+      const cx = 140, cy = 140, r = 132;
+      let slices = "";
+      for (let i = 0; i < 6; i++) {
+        const startAngle = (i * 60 - 90) * (Math.PI / 180);
+        const endAngle = ((i + 1) * 60 - 90) * (Math.PI / 180);
+        const x1 = cx + r * Math.cos(startAngle);
+        const y1 = cy + r * Math.sin(startAngle);
+        const x2 = cx + r * Math.cos(endAngle);
+        const y2 = cy + r * Math.sin(endAngle);
+        const midAngle = (i * 60 + 30 - 90);
+        const label = (prizes[i] || `Prize ${i + 1}`).slice(0, 16);
+
+        slices += `
+          <path d="M${cx},${cy} L${x1},${y1} A${r},${r} 0 0,1 ${x2},${y2} Z" fill="${colors[i]}" stroke="#ffffff" stroke-width="2.5"/>
+          <g transform="translate(${cx},${cy}) rotate(${midAngle})">
+            <text x="44" y="4" fill="#18181b" font-family="sans-serif" font-weight="800" font-size="10.5">${label}</text>
+          </g>
+        `;
+      }
+      return `<svg viewBox="0 0 280 280" class="w-full h-full drop-shadow-xl">${slices}<circle cx="140" cy="140" r="22" fill="#18181b" stroke="#fff" stroke-width="3"/></svg>`;
+    }
+
+    function renderSlide(index) {
+      const stage = document.getElementById("slideStage");
+      const shell = document.getElementById("storyShell");
+      document.getElementById("slideCounter").textContent = `${String(index + 1).padStart(2, "0")} / ${TOTAL_SLIDES}`;
+      document.getElementById("headerBadge").textContent = `${APP_CONFIG.year} WRAPPED • ${APP_CONFIG.recipient}`;
+      updateLockScreenUI();
+
+      if (index === 0) {
+        shell.style.background = "linear-gradient(155deg, #1a103c 0%, #3b0764 48%, #831843 100%)";
+        stage.innerHTML = `
+          <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+            <div class="flex justify-between items-center">
+              <span class="px-3 py-1 rounded-full bg-white/15 text-amber-300 text-[11px] font-extrabold tracking-wider uppercase">
+                ${APP_CONFIG.intro.eyebrow}
+              </span>
+              <span class="text-2xl animate-float">✨</span>
+            </div>
+
+            <div class="my-auto space-y-4">
+              <div class="inline-block bg-emerald-400 text-zinc-950 font-black text-xs px-3 py-1 rounded-md -rotate-2 shadow-md">
+                ${APP_CONFIG.intro.badge}
+              </div>
+              <h1 class="font-display text-5xl font-black leading-[0.98] tracking-tight text-white">
+                ${APP_CONFIG.intro.line1}<br/>
+                <span class="text-rose-300 italic">${APP_CONFIG.intro.line2}</span><br/>
+                ${APP_CONFIG.intro.line3}<br/>
+                ${APP_CONFIG.intro.line4}
+              </h1>
+              <p class="text-white/85 text-sm leading-relaxed max-w-[295px]">
+                ${APP_CONFIG.intro.subtext} <strong class="text-white">${APP_CONFIG.recipient}</strong>.
+              </p>
+            </div>
+
+            <div class="pt-1 relative z-30">
+              <button onclick="goToSlide(1)" class="w-full py-3.5 rounded-2xl bg-white text-zinc-950 font-extrabold text-sm tracking-wide shadow-xl hover:bg-rose-50 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                <span>${APP_CONFIG.intro.ctaText}</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+                </svg>
+              </button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (index === 1) {
+        shell.style.background = "linear-gradient(160deg, #064e3b 0%, #022c22 60%, #090d16 100%)";
+        stage.innerHTML = `
+          <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-300">${APP_CONFIG.stats.tag}</span>
+              <h2 class="font-display text-3xl font-black text-white mt-1 leading-tight">${APP_CONFIG.stats.heading}</h2>
+            </div>
+
+            <div class="space-y-3 my-auto">
+              <div class="bg-emerald-400 text-zinc-950 rounded-3xl p-4 shadow-lg -rotate-1">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">${APP_CONFIG.stats.messagesTitle}</div>
+                <div class="font-display text-4xl font-black mt-0.5" data-count-target="${APP_CONFIG.stats.messages}">0</div>
+                <div class="text-xs font-semibold mt-0.5 opacity-85">${APP_CONFIG.stats.messagesSub}</div>
+              </div>
+
+              <div class="bg-amber-300 text-zinc-950 rounded-3xl p-4 shadow-lg rotate-1">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">${APP_CONFIG.stats.reelsTitle}</div>
+                <div class="font-display text-4xl font-black mt-0.5" data-count-target="${APP_CONFIG.stats.reels}">0</div>
+                <div class="text-xs font-semibold mt-0.5 opacity-85">${APP_CONFIG.stats.reelsSub}</div>
+              </div>
+
+              <div class="bg-rose-400 text-zinc-950 rounded-3xl p-4 shadow-lg -rotate-1">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-75">${APP_CONFIG.stats.laughsTitle}</div>
+                <div class="font-display text-4xl font-black mt-0.5" data-count-target="${APP_CONFIG.stats.laughs}">0</div>
+                <div class="text-xs font-semibold mt-0.5 opacity-85">${APP_CONFIG.stats.laughsSub}</div>
+              </div>
+            </div>
+            <div class="h-1"></div>
+          </div>`;
+        animateCounters();
+        return;
+      }
+
+      if (index === 2) {
+        const displayPct = vibeBoosted ? 110 : APP_CONFIG.vibeMeter.basePercent;
+        shell.style.background = "linear-gradient(160deg, #311042 0%, #581c87 55%, #be185d 100%)";
+        stage.innerHTML = `
+          <div class="slide-enter flex-1 flex flex-col justify-between py-2 text-center">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-white/15 text-pink-200 text-[11px] font-extrabold uppercase tracking-wider">
+                ${APP_CONFIG.vibeMeter.tag}
+              </span>
+              <h2 class="font-display text-3xl font-black text-white mt-2">${APP_CONFIG.vibeMeter.heading}</h2>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 my-auto space-y-4 relative z-30">
+              <div class="font-display text-6xl font-black ${vibeBoosted ? 'text-amber-300 scale-105' : 'text-white'} transition-transform">
+                ${displayPct}%
+              </div>
+              <div class="text-xs font-extrabold uppercase tracking-widest text-rose-200">
+                ${APP_CONFIG.vibeMeter.label}
+              </div>
+
+              <div class="w-full h-5 bg-black/40 rounded-full p-1 overflow-hidden border border-white/15">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-300 to-rose-500 transition-all duration-500" style="width: ${Math.min(100, (displayPct / 110) * 100)}%"></div>
+              </div>
+
+              <p class="text-xs text-white/90 leading-relaxed min-h-[36px]">
+                ${vibeBoosted ? APP_CONFIG.vibeMeter.boostMessage : "Tap the button below to test what happens when we actually hang out..."}
+              </p>
+
+              <button onclick="boostVibeMeter()" class="w-full py-3 rounded-2xl ${vibeBoosted ? 'bg-amber-300 text-zinc-950' : 'bg-white text-zinc-950 hover:bg-pink-50'} font-extrabold text-xs uppercase tracking-wider shadow-lg active:scale-95 transition">
+                ${vibeBoosted ? "⚡ Overcharged! (110%)" : "⚡ Tap to Boost Vibe"}
+              </button>
+            </div>
+            <div class="h-1"></div>
+          </div>`;
+        return;
+      }
+
+      if (index >= 3 && index <= 14) {
+        const mIdx = index - 3;
+        const m = APP_CONFIG.months[mIdx];
+
+        switch (mIdx) {
+          case 0:
+            shell.style.background = "linear-gradient(160deg, #1d4ed8 0%, #1e3a8a 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full bg-white/15 text-sky-200 text-[10px] font-bold tracking-wider">${m.tag}</span>
+                  <h2 class="font-display text-3xl font-black text-white mt-1">${m.month}</h2>
+                </div>
+                <div class="relative bg-white text-zinc-900 p-3.5 pb-5 rounded-2xl shadow-2xl -rotate-2 mx-auto w-full max-w-[310px]">
+                  <div class="washi-tape"></div>
+                  <div class="aspect-square w-full rounded-xl overflow-hidden bg-zinc-100">
+                    <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="mt-3 flex items-center justify-between">
+                    <span class="font-hand text-2xl font-bold text-zinc-800">${m.title}</span>
+                    <span class="text-[10px] font-bold text-zinc-400 tracking-widest">${m.date}</span>
+                  </div>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed">${m.caption}</p>
+                </div>
+                <div class="h-1"></div>
+              </div>`;
+            break;
+
+          case 1:
+            shell.style.background = "linear-gradient(160deg, #9f1239 0%, #be123c 55%, #fb7185 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-full bg-white/20 text-rose-100 text-[10px] font-bold tracking-wider">${m.tag}</span>
+                    <h2 class="font-display text-3xl font-black text-white mt-1">${m.month}</h2>
+                  </div>
+                  <span class="text-3xl animate-float">💌</span>
+                </div>
+                <div class="stamp-frame text-zinc-900 rotate-1 mx-auto w-full max-w-[315px]">
+                  <div class="flex justify-between items-center text-[10px] font-extrabold text-rose-500 uppercase tracking-widest mb-2">
+                    <span>POSTAGE PAID • ${APP_CONFIG.year}</span>
+                    <span>♥ ${m.date}</span>
+                  </div>
+                  <div class="aspect-[4/3] w-full rounded-xl overflow-hidden">
+                    <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover" />
+                  </div>
+                  <h3 class="font-display text-lg font-black text-rose-950 mt-2.5">${m.title}</h3>
+                  <p class="text-xs text-zinc-600 mt-1 leading-relaxed">${m.caption}</p>
+                </div>
+                <div class="h-1"></div>
+              </div>`;
+            break;
+
+          case 2:
+            shell.style.background = "linear-gradient(160deg, #065f46 0%, #047857 55%, #10b981 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full bg-amber-300/25 text-amber-200 text-[10px] font-bold tracking-wider">${m.tag}</span>
+                  <h2 class="font-display text-3xl font-black text-white mt-1">${m.month}</h2>
+                </div>
+                <div class="bg-zinc-950 p-3 rounded-2xl border-y-8 border-dashed border-emerald-400/70 shadow-2xl mx-auto w-full max-w-[315px]">
+                  <div class="flex justify-between text-[10px] font-mono-retro text-emerald-400 mb-1.5 px-1">
+                    <span>FUJIFILM 400</span>
+                    <span>FRAME 03A</span>
+                  </div>
+                  <div class="aspect-[4/3] w-full rounded-lg overflow-hidden">
+                    <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="mt-3 px-1">
+                    <h3 class="font-display text-lg font-black text-emerald-200">${m.title}</h3>
+                    <p class="text-xs text-zinc-300 mt-1 leading-relaxed">${m.caption}</p>
+                  </div>
+                </div>
+                <div class="h-1"></div>
+              </div>`;
+            break;
+
+          case 3:
+            shell.style.background = "linear-gradient(160deg, #4c1d95 0%, #6d28d9 60%, #9333ea 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full bg-amber-300 text-zinc-950 text-[10px] font-extrabold tracking-wider">${m.tag}</span>
+                  <h2 class="font-display text-3xl font-black text-white mt-1">${m.month}</h2>
+                </div>
+                <div class="bg-white text-zinc-900 p-3.5 rounded-3xl shadow-2xl mx-auto w-full max-w-[315px] relative z-30">
+                  <div class="relative aspect-square w-full rounded-2xl overflow-hidden bg-purple-100">
+                    <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover" />
+                    <canvas id="aprilScratchCanvas" class="absolute inset-0 w-full h-full cursor-crosshair touch-none"></canvas>
+                  </div>
+                  <div class="mt-3">
+                    <h3 class="font-display font-black text-lg text-purple-950">${m.title}</h3>
+                    <p class="text-xs text-zinc-600 mt-1 leading-relaxed">${m.caption}</p>
+                  </div>
+                </div>
+                <div class="text-center text-[11px] text-purple-200 font-semibold">
+                  Rub the foil card above to unlock April!
+                </div>
+              </div>`;
+            setTimeout(setupScratchCanvas, 40);
+            break;
+
+          case 4:
+            shell.style.background = "linear-gradient(160deg, #7c2d12 0%, #c2410c 55%, #f59e0b 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full bg-black/25 text-amber-200 text-[10px] font-bold tracking-wider">${m.tag}</span>
+                  <h2 class="font-display text-3xl font-black text-white mt-1">${m.month}</h2>
+                </div>
+                <div class="bg-[#fefce8] text-zinc-900 p-4 rounded-[28px] border-4 border-amber-300 shadow-2xl mx-auto w-full max-w-[315px] relative">
+                  <span class="absolute -top-3 -right-2 text-2xl rotate-12">🌻</span>
+                  <div class="aspect-square w-full rounded-2xl overflow-hidden shadow-inner">
+                    <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="mt-3 bg-amber-100/90 rounded-2xl p-3">
+                    <div class="flex items-center justify-between">
+                      <span class="font-display font-black text-amber-950 text-base">${m.title}</span>
+                      <span class="text-[10px] font-bold text-amber-700">${m.date}</span>
+                    </div>
+                    <p class="text-xs text-amber-950/80 mt-1 leading-relaxed">${m.caption}</p>
+                  </div>
+                </div>
+                <div class="h-1"></div>
+              </div>`;
+            break;
+
+          case 5:
+            shell.style.background = "linear-gradient(160deg, #0c4a6e 0%, #0284c7 60%, #38bdf8 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full bg-white/20 text-white text-[10px] font-bold tracking-wider">${m.tag}</span>
+                  <h2 class="font-display text-3xl font-black text-white mt-1">${m.title}</h2>
+                </div>
+                <div class="bg-white/95 text-zinc-900 p-4 rounded-3xl shadow-2xl mx-auto w-full max-w-[320px] relative z-30">
+                  <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden mb-3 relative">
+                    <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover transition duration-500 ${juneQuizAnswer ? 'blur-0 scale-100' : 'blur-md scale-110'}" />
+                    ${!juneQuizAnswer ? `<div class="absolute inset-0 bg-black/25 flex items-center justify-center text-white font-extrabold text-xs tracking-wider">ANSWER TO UNBLUR</div>` : ''}
+                  </div>
+                  <p class="font-bold text-xs text-sky-900 mb-2">${m.quizQuestion}</p>
+                  <div class="space-y-2">
+                    <button onclick="answerJuneQuiz('A')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold border transition ${juneQuizAnswer === 'A' ? 'bg-sky-600 text-white border-sky-600' : 'bg-sky-50 text-sky-950 border-sky-200 hover:bg-sky-100'}">
+                      A) ${m.quizA}
+                    </button>
+                    <button onclick="answerJuneQuiz('B')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold border transition ${juneQuizAnswer === 'B' ? 'bg-sky-600 text-white border-sky-600' : 'bg-sky-50 text-sky-950 border-sky-200 hover:bg-sky-100'}">
+                      B) ${m.quizB}
+                    </button>
+                  </div>
+                  ${juneQuizAnswer ? `<p class="mt-2 text-[11px] font-extrabold text-emerald-600 text-center">Trick question — both are 100% accurate!</p>` : ''}
+                </div>
+                <div class="h-1"></div>
+              </div>`;
+            break;
+
+          case 6:
+            shell.style.background = "linear-gradient(160deg, #0f172a 0%, #334155 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-300 text-[10px] font-bold tracking-wider">${m.tag}</span>
+                  <h2 class="font-display text-3xl font-black text-white mt-1">${m.month}</h2>
+                </div>
+                <div class="receipt-card p-4 pb-5 rounded-t-2xl mx-auto w-full max-w-[310px] font-mono-retro">
+                  <div class="text-center border-b border-dashed border-zinc-300 pb-2 mb-2.5">
+                    <div class="font-bold text-xs tracking-widest">MEMORY RECEIPT #07</div>
+                    <div class="text-[10px] text-zinc-500">${m.date}</div>
+                  </div>
+                  <div class="aspect-[16/10] w-full rounded-lg overflow-hidden mb-3">
+                    <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="space-y-1 text-[10px] border-b border-dashed border-zinc-300 pb-2 mb-2">
+                    <div class="flex justify-between"><span>ITEM: ${m.title}</span><span class="font-bold">₹0</span></div>
+                    <div class="flex justify-between"><span>VIBES:</span><span class="font-bold">PRICELESS</span></div>
+                  </div>
+                  <p class="font-sans text-xs text-zinc-600 leading-relaxed">${m.caption}</p>
+                </div>
+                <div class="h-1"></div>
+              </div>`;
+            break;
+
+          case 7:
+            shell.style.background = "linear-gradient(160deg, #09090b 0%, #18181b 60%, #065f46 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-[10px] font-bold tracking-wider">${m.tag}</span>
+                  <h2 class="font-display text-3xl font-black text-white mt-1">${m.month}</h2>
+                </div>
+                <div class="relative bg-zinc-900 border-2 border-white/25 rounded-3xl p-3.5 shadow-2xl mx-auto w-full max-w-[315px]">
+                  <div class="relative aspect-square w-full rounded-2xl overflow-hidden">
+                    <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover" />
+                    <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-black/60 px-2 py-0.5 rounded text-[10px] font-mono-retro font-bold text-rose-400">
+                      <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> REC •
+                    </div>
+                    <div class="absolute top-3 right-3 bg-black/60 px-2 py-0.5 rounded text-[10px] font-mono-retro text-emerald-300">
+                      [■■■] 98%
+                    </div>
+                    <div class="absolute bottom-2.5 right-3 font-mono-retro text-[10px] text-amber-300 drop-shadow">
+                      ${m.date}
+                    </div>
+                  </div>
+                  <div class="mt-3">
+                    <h3 class="font-display text-lg font-black text-white">${m.title}</h3>
+                    <p class="text-xs text-zinc-300 mt-1 leading-relaxed">${m.caption}</p>
+                  </div>
+                </div>
+                <div class="h-1"></div>
+              </div>`;
+            break;
+
+          case 8:
+            shell.style.background = "linear-gradient(160deg, #78350f 0%, #b45309 60%, #d97706 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full bg-amber-100/20 text-amber-100 text-[10px] font-bold tracking-wider">${m.tag}</span>
+                  <h2 class="font-display text-3xl font-black text-white mt-1">${m.month}</h2>
+                </div>
+                <div class="notebook-paper text-zinc-900 p-4 pl-6 rounded-2xl shadow-2xl -rotate-1 mx-auto w-full max-w-[315px]">
+                  <div class="aspect-[4/3] w-full rounded-xl overflow-hidden shadow-md mb-3 border-2 border-white">
+                    <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover" />
+                  </div>
+                  <span class="inline-block bg-amber-300 px-2 py-0.5 font-display font-black text-base text-zinc-950">
+                    ${m.title}
+                  </span>
+                  <p class="font-hand text-xl font-bold text-zinc-800 mt-1.5 leading-snug">${m.caption}</p>
+                </div>
+                <div class="h-1"></div>
+              </div>`;
+            break;
+
+          case 9:
+            shell.style.background = "linear-gradient(160deg, #1e1b4b 0%, #3b0764 65%, #4c1d95 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full bg-fuchsia-500/25 text-fuchsia-200 text-[10px] font-bold tracking-wider">${m.tag}</span>
+                  <h2 class="font-display text-3xl font-black text-white mt-1">${m.month}</h2>
+                </div>
+                <div class="bg-[#faf5ff] text-zinc-900 rounded-3xl overflow-hidden shadow-2xl mx-auto w-full max-w-[315px] border-2 border-fuchsia-300">
+                  <div class="bg-fuchsia-700 text-white px-4 py-2 flex justify-between items-center text-[10px] font-mono-retro font-bold">
+                    <span>PASSENGER: ${APP_CONFIG.recipient}</span>
+                    <span>GATE 10</span>
+                  </div>
+                  <div class="p-3.5">
+                    <div class="aspect-[16/10] w-full rounded-xl overflow-hidden mb-3">
+                      <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover" />
+                    </div>
+                    <h3 class="font-display text-lg font-black text-purple-950">${m.title}</h3>
+                    <p class="text-xs text-zinc-600 mt-1 leading-relaxed">${m.caption}</p>
+                  </div>
+                  <div class="border-t-2 border-dashed border-fuchsia-200 px-4 py-2 flex justify-between text-[10px] font-mono-retro text-fuchsia-700">
+                    <span>SEAT: BESTIE-1A</span>
+                    <span>${m.date}</span>
+                  </div>
+                </div>
+                <div class="h-1"></div>
+              </div>`;
+            break;
+
+          case 10:
+            shell.style.background = "linear-gradient(160deg, #881337 0%, #be123c 60%, #e11d48 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div>
+                  <span class="px-2.5 py-1 rounded-full bg-white/20 text-rose-100 text-[10px] font-bold tracking-wider">${m.tag}</span>
+                  <h2 class="font-display text-3xl font-black text-white mt-1">${m.month}</h2>
+                </div>
+                <div class="bg-gradient-to-b from-white to-rose-50 text-zinc-900 p-4 rounded-[32px] shadow-2xl rotate-1 mx-auto w-full max-w-[315px] border-4 border-rose-200">
+                  <div class="aspect-[4/3] w-full rounded-2xl overflow-hidden mb-3">
+                    <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="text-center">
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-rose-500">☁️ ${m.date} ☁️</span>
+                    <h3 class="font-display text-lg font-black text-rose-950 mt-0.5">${m.title}</h3>
+                    <p class="text-xs text-zinc-700 mt-1 leading-relaxed">${m.caption}</p>
+                  </div>
+                </div>
+                <div class="h-1"></div>
+              </div>`;
+            break;
+
+          case 11:
+            shell.style.background = "linear-gradient(160deg, #064e3b 0%, #065f46 50%, #991b1b 100%)";
+            stage.innerHTML = `
+              <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="px-2.5 py-1 rounded-full bg-amber-300/25 text-amber-200 text-[10px] font-bold tracking-wider">${m.tag}</span>
+                    <h2 class="font-display text-3xl font-black text-white mt-1">${m.month}</h2>
+                  </div>
+                  <span class="text-3xl animate-float">✨</span>
+                </div>
+                <div class="bg-white text-zinc-900 p-3.5 pb-4 rounded-3xl border-4 border-amber-300 shadow-2xl mx-auto w-full max-w-[315px]">
+                  <div class="aspect-square w-full rounded-2xl overflow-hidden">
+                    <img src="${m.image}" alt="${m.month}" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="mt-3 text-center">
+                    <h3 class="font-display text-xl font-black text-emerald-950">${m.title}</h3>
+                    <p class="text-xs text-zinc-600 mt-1 leading-relaxed">${m.caption}</p>
+                  </div>
+                </div>
+                <div class="h-1"></div>
+              </div>`;
+            break;
+        }
+        return;
+      }
+
+      if (index === 15) {
+        shell.style.background = "linear-gradient(160deg, #1e1b4b 0%, #4338ca 55%, #0f172a 100%)";
+        stage.innerHTML = `
+          <div class="slide-enter flex-1 flex flex-col justify-between py-1 text-center">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-amber-300 text-zinc-950 text-[10px] font-extrabold uppercase tracking-wider">
+                Bonus Gift Coupon
+              </span>
+              <h2 class="font-display text-2xl font-black text-white mt-1.5">${APP_CONFIG.wheelHeading}</h2>
+            </div>
+
+            <div class="relative mx-auto w-[250px] h-[250px] my-auto flex items-center justify-center z-30">
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[12px] border-l-transparent border-r-[12px] border-r-transparent border-t-[20px] border-t-white drop-shadow-md"></div>
+
+              <div id="couponWheelDisc" class="w-full h-full" style="transform: rotate(${wheelRotation}deg); transition: transform 3.8s cubic-bezier(0.15, 0.85, 0.2, 1);">
+                ${buildWheelSvg(APP_CONFIG.wheelPrizes)}
+              </div>
+
+              <button onclick="spinCouponWheel()" class="absolute w-14 h-14 rounded-full bg-white text-zinc-950 font-black text-xs shadow-xl border-4 border-zinc-900 active:scale-90 transition z-20">
+                SPIN
+              </button>
+            </div>
+
+            <div class="relative z-30 min-h-[76px] flex items-center justify-center">
+              ${wonCoupon ? `
+                <div class="w-full bg-amber-300 text-zinc-950 rounded-2xl p-3 border-2 border-dashed border-zinc-900 shadow-xl slide-enter">
+                  <div class="text-[10px] font-extrabold uppercase tracking-widest">🎟️ REDEEMABLE VOUCHER WON</div>
+                  <div class="font-display text-lg font-black">${wonCoupon}</div>
+                </div>
+              ` : `
+                <p class="text-xs text-indigo-200 font-medium">Tap SPIN in the center to claim a hangout coupon on me!</p>
+              `}
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (index === 16) {
+        shell.style.background = "linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #311042 100%)";
+        stage.innerHTML = `
+          <div class="slide-enter flex-1 flex flex-col justify-between py-2 text-center">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-white/10 text-fuchsia-300 text-[10px] font-extrabold uppercase tracking-widest">
+                ${APP_CONFIG.aura.tag}
+              </span>
+              <h2 class="font-display text-3xl font-black text-white mt-1.5">${APP_CONFIG.aura.heading}</h2>
+            </div>
+
+            <div class="relative my-auto flex items-center justify-center py-3">
+              <div class="w-48 h-48 aura-orb bg-gradient-to-tr from-rose-500 via-amber-300 to-emerald-400 opacity-90 shadow-[0_0_60px_rgba(244,114,182,0.55)]"></div>
+              <div class="absolute inset-0 flex flex-col items-center justify-center px-6">
+                <span class="bg-black/50 backdrop-blur-md text-white font-display font-black text-2xl px-4 py-2 rounded-2xl border border-white/20 shadow-lg">
+                  ${APP_CONFIG.aura.title}
+                </span>
+              </div>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-4 space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300">${APP_CONFIG.aura.subtitle}</div>
+              <p class="text-xs text-white/85 leading-relaxed">${APP_CONFIG.aura.desc}</p>
+            </div>
+          </div>`;
+        return;
+      }
+
+      if (index === 17) {
+        shell.style.background = "linear-gradient(160deg, #18181b 0%, #27272a 55%, #064e3b 100%)";
+        stage.innerHTML = `
+          <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-emerald-400/20 text-emerald-300 text-[10px] font-extrabold uppercase tracking-widest">
+                ${APP_CONFIG.soundtrack.tag}
+              </span>
+              <h2 class="font-display text-3xl font-black text-white mt-1.5">${APP_CONFIG.soundtrack.heading}</h2>
+            </div>
+
+            <div class="bg-gradient-to-b from-amber-200 to-amber-300 text-zinc-950 rounded-3xl p-4 shadow-2xl border-4 border-zinc-800 my-auto relative z-30">
+              <div class="bg-white rounded-xl p-3 border-2 border-zinc-800">
+                <div class="flex justify-between items-center text-[10px] font-mono-retro font-bold text-zinc-500 border-b border-zinc-200 pb-1">
+                  <span>SIDE A • 90 MIN</span>
+                  <span>STEREO</span>
+                </div>
+                <div class="font-hand text-2xl font-bold text-zinc-900 mt-1 truncate">
+                  ${APP_CONFIG.soundtrack.songTitle}
+                </div>
+                <div class="text-[11px] font-bold text-rose-600 truncate">
+                  ${APP_CONFIG.soundtrack.artist}
+                </div>
+
+                <div class="mt-3 bg-zinc-900 rounded-xl py-2.5 px-5 flex items-center justify-between">
+                  <div class="w-10 h-10 rounded-full border-4 border-dashed border-white/80 flex items-center justify-center spin-active ${isMusicPlaying ? '' : 'spin-paused'}">
+                    <div class="w-2.5 h-2.5 rounded-full bg-amber-300"></div>
+                  </div>
+                  <div class="h-4 flex-1 mx-3 bg-zinc-800 rounded overflow-hidden flex items-center justify-center">
+                    <div class="w-1/2 h-full bg-amber-900/80"></div>
+                  </div>
+                  <div class="w-10 h-10 rounded-full border-4 border-dashed border-white/80 flex items-center justify-center spin-active ${isMusicPlaying ? '' : 'spin-paused'}">
+                    <div class="w-2.5 h-2.5 rounded-full bg-amber-300"></div>
+                  </div>
+                </div>
+              </div>
+
+              <button onclick="toggleMusic()" class="mt-3 w-full py-2.5 rounded-xl bg-zinc-950 text-white font-extrabold text-xs flex items-center justify-center gap-2 active:scale-95 transition">
+                <span>${isMusicPlaying ? "⏸ Pause Mixtape Audio" : "▶ Play Mixtape Audio"}</span>
+              </button>
+            </div>
+
+            <p class="text-xs text-center text-zinc-300 italic px-2">
+              "${APP_CONFIG.soundtrack.note}"
+            </p>
+          </div>`;
+        return;
+      }
+
+      if (index === 18) {
+        shell.style.background = "linear-gradient(160deg, #3b0764 0%, #581c87 50%, #1e1b4b 100%)";
+        stage.innerHTML = `
+          <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-white/15 text-amber-300 text-[10px] font-extrabold uppercase tracking-widest">
+                Hall of Fame
+              </span>
+              <h2 class="font-display text-3xl font-black text-white mt-1.5">${APP_CONFIG.awardsHeading}</h2>
+            </div>
+
+            <div class="space-y-3 my-auto">
+              ${APP_CONFIG.awards.map((aw, i) => `
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 flex items-center gap-3.5 shadow-lg ${i === 0 ? 'ring-2 ring-amber-300 bg-white/15' : ''}">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-300 to-rose-400 text-zinc-950 flex flex-col items-center justify-center shrink-0 font-black">
+                    <span class="text-lg leading-none">${aw.emoji}</span>
+                    <span class="text-[10px] mt-0.5">${aw.rank}</span>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-display font-black text-base text-white truncate">${aw.title}</div>
+                    <div class="text-[11px] text-purple-200 mt-0.5">${aw.subtitle}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="h-1"></div>
+          </div>`;
+        return;
+      }
+
+      if (index === 19) {
+        shell.style.background = "linear-gradient(160deg, #020617 0%, #0f172a 55%, #1e3a8a 100%)";
+        stage.innerHTML = `
+          <div class="slide-enter flex-1 flex flex-col justify-between py-2">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-sky-400/20 text-sky-300 text-[10px] font-extrabold uppercase tracking-widest">
+                Manifesting Next Year
+              </span>
+              <h2 class="font-display text-3xl font-black text-white mt-1.5">${APP_CONFIG.wishesHeading}</h2>
+              <p class="text-xs text-sky-200/80 mt-0.5">Tap each glowing star to open our next-year plans</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 my-auto relative z-30">
+              ${APP_CONFIG.wishes2027.map((w, idx) => {
+                const isOpen = openedWishes[idx];
+                return `
+                  <button onclick="toggleWishStar(${idx})" class="text-left p-3.5 rounded-3xl border transition-all duration-300 min-h-[135px] flex flex-col justify-between active:scale-95 ${isOpen ? 'bg-white text-zinc-950 border-amber-300 shadow-xl' : 'bg-white/10 hover:bg-white/15 text-white border-white/20'}">
+                    <div class="flex items-center justify-between w-full">
+                      <span class="text-2xl">${isOpen ? w.emoji : '⭐'}</span>
+                      <span class="text-[10px] font-extrabold uppercase tracking-wider ${isOpen ? 'text-amber-600' : 'text-sky-300'}">
+                        ${isOpen ? 'UNLOCKED' : `WISH #0${idx + 1}`}
+                      </span>
+                    </div>
+                    ${isOpen ? `
+                      <div class="mt-2">
+                        <div class="font-display font-black text-xs leading-snug">${w.title}</div>
+                        <p class="text-[10px] text-zinc-600 mt-1 leading-tight">${w.detail}</p>
+                      </div>
+                    ` : `
+                      <div class="text-xs font-bold text-white/80 mt-2">Tap to pop open star</div>
+                    `}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div class="h-1"></div>
+          </div>`;
+        return;
+      }
+
+      if (index === 20) {
+        shell.style.background = "linear-gradient(160deg, #18181b 0%, #27272a 50%, #3f1d38 100%)";
+        stage.innerHTML = `
+          <div class="slide-enter flex-1 flex flex-col justify-between py-1">
+            <div class="bg-gradient-to-br from-[#fef3c7] via-[#ffe4e6] to-[#d1fae5] text-zinc-950 rounded-[26px] p-4 shadow-2xl border-2 border-white/80">
+              <div class="flex items-center justify-between mb-2">
+                <span class="bg-zinc-950 text-white text-[10px] font-black tracking-widest px-2.5 py-1 rounded-full">
+                  ${APP_CONFIG.year} WRAPPED
+                </span>
+                <span class="text-[10px] font-extrabold text-zinc-700 uppercase truncate max-w-[160px]">
+                  FOR ${APP_CONFIG.recipient}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5 mb-2.5">
+                <div class="aspect-square rounded-xl overflow-hidden shadow-sm">
+                  <img src="${APP_CONFIG.months[0].image}" class="w-full h-full object-cover" />
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden shadow-sm">
+                  <img src="${APP_CONFIG.months[4].image}" class="w-full h-full object-cover" />
+                </div>
+                <div class="aspect-square rounded-xl overflow-hidden shadow-sm">
+                  <img src="${APP_CONFIG.months[11].image}" class="w-full h-full object-cover" />
+                </div>
+              </div>
+
+              <div class="bg-white/85 backdrop-blur-sm rounded-2xl p-2.5 space-y-1.5">
+                <div class="flex items-center justify-between border-b border-zinc-200 pb-1">
+                  <span class="text-[9px] font-extrabold uppercase tracking-wider text-zinc-500">Top Moments</span>
+                  <span class="text-[9px] font-extrabold text-rose-600">Aura: ${APP_CONFIG.aura.title}</span>
+                </div>
+                <ol class="space-y-1 text-[11px] font-bold text-zinc-800">
+                  ${APP_CONFIG.highlights.map((h, idx) => `<li class="truncate"><span class="text-rose-500 mr-1.5">0${idx + 1}</span>${h}</li>`).join("")}
+                </ol>
+              </div>
+
+              <div class="mt-2 flex items-center justify-between text-[9px] font-bold text-zinc-600 px-1">
+                <span>From ${APP_CONFIG.sender}</span>
+                <span>Made with ♥</span>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-2 relative z-30">
+              <button onclick="openSecretLetter()" class="w-full py-3 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs shadow-lg shadow-rose-500/30 active:scale-[0.98] transition flex items-center justify-center gap-2">
+                <span>💌 Open Sealed Letter</span>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="downloadSummaryCard()" class="py-2.5 px-3 rounded-xl bg-white text-zinc-950 font-bold text-[11px] hover:bg-zinc-100 active:scale-95 transition flex items-center justify-center gap-1.5 shadow">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                  </svg>
+                  <span id="downloadBtnLabel">Download Card PNG</span>
+                </button>
+                <button onclick="goToSlide(0)" class="py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-[11px] active:scale-95 transition">
+                  ↻ Replay ${APP_CONFIG.year}
+                </button>
+              </div>
+            </div>
+          </div>`;
+        triggerBurst("confetti", 32);
+      }
+    }
+
+    window.boostVibeMeter = function() {
+      vibeBoosted = true;
+      triggerBurst("hearts", 26);
+      renderSlide(currentSlide);
+    };
+
+    window.answerJuneQuiz = function(choice) {
+      juneQuizAnswer = choice;
+      triggerBurst("confetti", 22);
+      renderSlide(currentSlide);
+    };
+
+    window.spinCouponWheel = function() {
+      if (isWheelSpinning) return;
+      isWheelSpinning = true;
+      const prizeIdx = Math.floor(Math.random() * 6);
+      const targetSliceAngle = 360 - (prizeIdx * 60 + 30);
+      const extraSpins = 360 * 5;
+      wheelRotation = wheelRotation - (wheelRotation % 360) + extraSpins + targetSliceAngle;
+
+      const disc = document.getElementById("couponWheelDisc");
+      if (disc) disc.style.transform = `rotate(${wheelRotation}deg)`;
+
+      setTimeout(() => {
+        isWheelSpinning = false;
+        wonCoupon = APP_CONFIG.wheelPrizes[prizeIdx];
+        triggerBurst("confetti", 30);
+        renderSlide(currentSlide);
+      }, 3850);
+    };
+
+    window.toggleWishStar = function(idx) {
+      openedWishes[idx] = !openedWishes[idx];
+      if (openedWishes[idx]) triggerBurst("confetti", 14);
+      renderSlide(currentSlide);
+    };
+
+    window.openSecretLetter = function() {
+      isPaused = true;
+      updatePauseIcon();
+      document.getElementById("letterModalTitle").textContent = APP_CONFIG.letterTitle || "A Note For You";
+      document.getElementById("letterFromLine").textContent = `From ${APP_CONFIG.sender} • ${APP_CONFIG.year}`;
+      document.getElementById("letterBodyText").textContent = APP_CONFIG.secretLetter;
+      document.getElementById("letterModal").classList.remove("hidden");
+      triggerBurst("hearts", 24);
+    };
+
+    document.getElementById("closeLetterBtn").addEventListener("click", () => {
+      document.getElementById("letterModal").classList.add("hidden");
+    });
+
+    document.getElementById("burstHeartsBtn").addEventListener("click", () => {
+      triggerBurst("hearts", 28);
+    });
+
+    window.downloadSummaryCard = function() {
+      const btnLabel = document.getElementById("downloadBtnLabel");
+      if (btnLabel) btnLabel.textContent = "Rendering...";
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 720;
+      canvas.height = 1040;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 720, 1040);
+      grad.addColorStop(0, "#fef3c7");
+      grad.addColorStop(0.5, "#ffe4e6");
+      grad.addColorStop(1, "#d1fae5");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 720, 1040);
+
+      ctx.fillStyle = "#09090b";
+      ctx.beginPath();
+      ctx.roundRect(48, 48, 220, 44, 22);
+      ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "800 18px sans-serif";
+      ctx.fillText(`${APP_CONFIG.year} WRAPPED`, 80, 76);
+
+      ctx.fillStyle = "#3f3f46";
+      ctx.font = "800 18px sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText(`FOR ${APP_CONFIG.recipient}`, 672, 76);
+      ctx.textAlign = "left";
+
+      const imgsToLoad = [APP_CONFIG.months[0].image, APP_CONFIG.months[4].image, APP_CONFIG.months[11].image];
+      Promise.all(imgsToLoad.map(src => new Promise(resolve => {
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = src;
+      }))).then(loadedImgs => {
+        loadedImgs.forEach((im, idx) => {
+          const x = 48 + idx * 214;
+          const y = 124;
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(x, y, 196, 196, 24);
+          ctx.clip();
+          if (im) ctx.drawImage(im, x, y, 196, 196);
+          ctx.restore();
+        });
+
+        ctx.fillStyle = "rgba(255,255,255,0.9)";
+        ctx.beginPath();
+        ctx.roundRect(48, 355, 624, 560, 32);
+        ctx.fill();
+
+        ctx.fillStyle = "#71717a";
+        ctx.font = "800 16px sans-serif";
+        ctx.fillText(`TOP ${APP_CONFIG.year} HIGHLIGHTS`, 84, 412);
+
+        APP_CONFIG.highlights.forEach((item, i) => {
+          const yPos = 472 + i * 68;
+          ctx.fillStyle = "#e11d48";
+          ctx.font = "900 22px sans-serif";
+          ctx.fillText(`0${i + 1}`, 84, yPos);
+
+          ctx.fillStyle = "#18181b";
+          ctx.font = "700 21px sans-serif";
+          ctx.fillText(item.slice(0, 42), 134, yPos);
+        });
+
+        ctx.fillStyle = "#18181b";
+        ctx.beginPath();
+        ctx.roundRect(84, 775, 552, 95, 22);
+        ctx.fill();
+
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = "800 15px sans-serif";
+        ctx.fillText(`OUR ${APP_CONFIG.year} AURA`, 112, 812);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 26px serif";
+        ctx.fillText(APP_CONFIG.aura.title, 112, 848);
+
+        ctx.fillStyle = "#52525b";
+        ctx.font = "700 16px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(`From ${APP_CONFIG.sender} • Designed by peakreachagency.in`, 360, 985);
+
+        const link = document.createElement("a");
+        link.download = `${APP_CONFIG.year}-Wrapped-${APP_CONFIG.recipient}.png`;
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+
+        if (btnLabel) btnLabel.textContent = "Saved PNG!";
+        setTimeout(() => { if (btnLabel) btnLabel.textContent = "Download Card PNG"; }, 2000);
+      });
+    };
+
+    window.goToSlide = function(index) {
+      if (index < 0) index = 0;
+      if (index >= TOTAL_SLIDES) index = TOTAL_SLIDES - 1;
+      currentSlide = index;
+      elapsedBeforePause = 0;
+      slideStartTime = performance.now();
+      updateProgressVisuals(0);
+      renderSlide(currentSlide);
+    };
+
+    function updatePauseIcon() {
+      const icon = document.getElementById("pauseIcon");
+      icon.innerHTML = isPaused ? `<path d="M8 5v14l11-7z"/>` : `<path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>`;
+    }
+
+    function tick(now) {
+      if (!isUnlocked) {
+        slideStartTime = now;
+        requestAnimationFrame(tick);
+        return;
+      }
+
+      const isInteractiveHold =
+        (currentSlide === 6 && !aprilScratched) ||
+        (currentSlide === 8 && !juneQuizAnswer) ||
+        (currentSlide === 15 && !wonCoupon) ||
+        (currentSlide === 20);
+
+      const customizerOpen = !document.getElementById("customizerModal").classList.contains("hidden");
+      const letterOpen = !document.getElementById("letterModal").classList.contains("hidden");
+
+      if (!isPaused && !isInteractiveHold && !customizerOpen && !letterOpen) {
+        const elapsed = (now - slideStartTime) + elapsedBeforePause;
+        const fraction = elapsed / SLIDE_DURATION;
+        updateProgressVisuals(fraction);
+
+        if (fraction >= 1 && currentSlide < TOTAL_SLIDES - 1) {
+          goToSlide(currentSlide + 1);
+        }
+      } else {
+        slideStartTime = now;
+      }
+      requestAnimationFrame(tick);
+    }
+
+    document.getElementById("tapPrev").addEventListener("click", () => goToSlide(currentSlide - 1));
+    document.getElementById("tapNext").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+    let touchStartX = 0;
+    const stageEl = document.getElementById("slideStage");
+    stageEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    stageEl.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 48) {
+        if (diff < 0) goToSlide(currentSlide + 1);
+        else goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    document.getElementById("pauseBtn").addEventListener("click", () => {
+      if (!isPaused) {
+        elapsedBeforePause += performance.now() - slideStartTime;
+        isPaused = true;
+      } else {
+        slideStartTime = performance.now();
+        isPaused = false;
+      }
+      updatePauseIcon();
+    });
+
+    document.getElementById("musicBtn").addEventListener("click", toggleMusic);
+
+    window.addEventListener("keydown", (e) => {
+      if (!isUnlocked) return;
+      if (!document.getElementById("customizerModal").classList.contains("hidden")) return;
+      if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
+      if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
+    });
+
+    function openCustomizer() {
+      isPaused = true;
+      updatePauseIcon();
+
+      document.getElementById("inputPassword").value = APP_CONFIG.accessPassword || "2026";
+      document.getElementById("inputYear").value = APP_CONFIG.year;
+      document.getElementById("inputRecipient").value = APP_CONFIG.recipient;
+      document.getElementById("inputSender").value = APP_CONFIG.sender;
+
+      document.getElementById("inputIntroEyebrow").value = APP_CONFIG.intro.eyebrow;
+      document.getElementById("inputIntroBadge").value = APP_CONFIG.intro.badge;
+      document.getElementById("inputIntroLine1").value = APP_CONFIG.intro.line1;
+      document.getElementById("inputIntroLine2").value = APP_CONFIG.intro.line2;
+      document.getElementById("inputIntroLine3").value = APP_CONFIG.intro.line3;
+      document.getElementById("inputIntroLine4").value = APP_CONFIG.intro.line4;
+      document.getElementById("inputIntroSub").value = APP_CONFIG.intro.subtext;
+      document.getElementById("inputIntroBtn").value = APP_CONFIG.intro.ctaText;
+
+      document.getElementById("inputStatsTag").value = APP_CONFIG.stats.tag;
+      document.getElementById("inputStatsHeading").value = APP_CONFIG.stats.heading;
+      document.getElementById("inputStatMsgsTitle").value = APP_CONFIG.stats.messagesTitle;
+      document.getElementById("inputStatMsgs").value = APP_CONFIG.stats.messages;
+      document.getElementById("inputStatMsgsSub").value = APP_CONFIG.stats.messagesSub;
+      document.getElementById("inputStatReelsTitle").value = APP_CONFIG.stats.reelsTitle;
+      document.getElementById("inputStatReels").value = APP_CONFIG.stats.reels;
+      document.getElementById("inputStatReelsSub").value = APP_CONFIG.stats.reelsSub;
+      document.getElementById("inputStatLaughsTitle").value = APP_CONFIG.stats.laughsTitle;
+      document.getElementById("inputStatLaughs").value = APP_CONFIG.stats.laughs;
+      document.getElementById("inputStatLaughsSub").value = APP_CONFIG.stats.laughsSub;
+
+      document.getElementById("inputVibeHeading").value = APP_CONFIG.vibeMeter.heading;
+      document.getElementById("inputVibeLabel").value = APP_CONFIG.vibeMeter.label;
+      document.getElementById("inputWheelHeading").value = APP_CONFIG.wheelHeading;
+      document.getElementById("inputAuraHeading").value = APP_CONFIG.aura.heading;
+      document.getElementById("inputAuraTitle").value = APP_CONFIG.aura.title;
+      document.getElementById("inputAuraSub").value = APP_CONFIG.aura.subtitle;
+      document.getElementById("inputSoundtrackHeading").value = APP_CONFIG.soundtrack.heading;
+      document.getElementById("inputSongTitle").value = APP_CONFIG.soundtrack.songTitle;
+      document.getElementById("inputSongArtist").value = APP_CONFIG.soundtrack.artist;
+      document.getElementById("inputSongUrl").value = APP_CONFIG.soundtrack.audioUrl || "";
+      document.getElementById("inputAwardsHeading").value = APP_CONFIG.awardsHeading;
+      document.getElementById("inputWishesHeading").value = APP_CONFIG.wishesHeading;
+
+      document.getElementById("inputLetterTitle").value = APP_CONFIG.letterTitle || "A Note For You";
+      document.getElementById("inputLetter").value = APP_CONFIG.secretLetter;
+
+      const wheelEditor = document.getElementById("wheelPrizesEditor");
+      wheelEditor.innerHTML = "";
+      APP_CONFIG.wheelPrizes.forEach((p, idx) => {
+        const inp = document.createElement("input");
+        inp.type = "text";
+        inp.value = p;
+        inp.className = "w-full bg-zinc-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-white text-xs";
+        inp.oninput = () => { APP_CONFIG.wheelPrizes[idx] = inp.value; persistConfig(); };
+        wheelEditor.appendChild(inp);
+      });
+
+      const list = document.getElementById("monthEditorList");
+      list.innerHTML = "";
+      APP_CONFIG.months.forEach((m, idx) => {
+        const row = document.createElement("div");
+        row.className = "bg-zinc-900/90 border border-white/10 rounded-xl p-2.5 flex gap-2.5 items-start";
+        row.innerHTML = `
+          <label class="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 cursor-pointer group border border-white/20">
+            <img id="editorThumb-${idx}" src="${m.image}" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 flex items-center justify-center text-[9px] font-bold text-white transition">
+              Upload
+            </div>
+            <input type="file" accept="image/*" class="hidden" onchange="handleMonthPhotoUpload(event, ${idx})" />
+          </label>
+          <div class="flex-1 space-y-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold text-amber-300">${m.month}</span>
+              <button onclick="jumpToMonthFromEditor(${idx})" class="text-[10px] text-emerald-400 underline">Preview</button>
+            </div>
+            <input type="text" value="${m.title.replace(/"/g, '&quot;')}" oninput="APP_CONFIG.months[${idx}].title = this.value; persistConfig();" class="w-full bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-xs text-white font-bold" />
+            <input type="text" placeholder="Or paste image URL..." oninput="if(this.value.trim()){ APP_CONFIG.months[${idx}].image = this.value.trim(); document.getElementById('editorThumb-${idx}').src = this.value.trim(); persistConfig(); }" class="w-full bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-[10px] text-zinc-400" />
+            <textarea rows="2" oninput="APP_CONFIG.months[${idx}].caption = this.value; persistConfig();" class="w-full bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-[11px] text-zinc-300">${m.caption}</textarea>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      document.getElementById("customizerModal").classList.remove("hidden");
+    }
+
+    window.handleMonthPhotoUpload = function(event, monthIndex) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        APP_CONFIG.months[monthIndex].image = e.target.result;
+        const thumb = document.getElementById(`editorThumb-${monthIndex}`);
+        if (thumb) thumb.src = e.target.result;
+        persistConfig();
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.jumpToMonthFromEditor = function(monthIndex) {
+      saveCustomizerFields();
+      document.getElementById("customizerModal").classList.add("hidden");
+      goToSlide(monthIndex + 3);
+    };
+
+    function saveCustomizerFields() {
+      const pwd = document.getElementById("inputPassword").value.trim();
+      APP_CONFIG.accessPassword = pwd || "2026";
+      const yr = document.getElementById("inputYear").value.trim();
+      if (yr) APP_CONFIG.year = yr;
+      const rec = document.getElementById("inputRecipient").value.trim();
+      if (rec) APP_CONFIG.recipient = rec.toUpperCase();
+      const snd = document.getElementById("inputSender").value.trim();
+      if (snd) APP_CONFIG.sender = snd.toUpperCase();
+
+      APP_CONFIG.intro.eyebrow = document.getElementById("inputIntroEyebrow").value.trim() || APP_CONFIG.intro.eyebrow;
+      APP_CONFIG.intro.badge = document.getElementById("inputIntroBadge").value.trim() || APP_CONFIG.intro.badge;
+      APP_CONFIG.intro.line1 = document.getElementById("inputIntroLine1").value.trim() || APP_CONFIG.intro.line1;
+      APP_CONFIG.intro.line2 = document.getElementById("inputIntroLine2").value.trim() || APP_CONFIG.intro.line2;
+      APP_CONFIG.intro.line3 = document.getElementById("inputIntroLine3").value.trim() || APP_CONFIG.intro.line3;
+      APP_CONFIG.intro.line4 = document.getElementById("inputIntroLine4").value.trim() || APP_CONFIG.intro.line4;
+      APP_CONFIG.intro.subtext = document.getElementById("inputIntroSub").value.trim() || APP_CONFIG.intro.subtext;
+      APP_CONFIG.intro.ctaText = document.getElementById("inputIntroBtn").value.trim() || APP_CONFIG.intro.ctaText;
+
+      APP_CONFIG.stats.tag = document.getElementById("inputStatsTag").value.trim() || APP_CONFIG.stats.tag;
+      APP_CONFIG.stats.heading = document.getElementById("inputStatsHeading").value.trim() || APP_CONFIG.stats.heading;
+      APP_CONFIG.stats.messagesTitle = document.getElementById("inputStatMsgsTitle").value.trim() || APP_CONFIG.stats.messagesTitle;
+      APP_CONFIG.stats.messages = parseInt(document.getElementById("inputStatMsgs").value, 10) || 0;
+      APP_CONFIG.stats.messagesSub = document.getElementById("inputStatMsgsSub").value.trim() || APP_CONFIG.stats.messagesSub;
+      APP_CONFIG.stats.reelsTitle = document.getElementById("inputStatReelsTitle").value.trim() || APP_CONFIG.stats.reelsTitle;
+      APP_CONFIG.stats.reels = parseInt(document.getElementById("inputStatReels").value, 10) || 0;
+      APP_CONFIG.stats.reelsSub = document.getElementById("inputStatReelsSub").value.trim() || APP_CONFIG.stats.reelsSub;
+      APP_CONFIG.stats.laughsTitle = document.getElementById("inputStatLaughsTitle").value.trim() || APP_CONFIG.stats.laughsTitle;
+      APP_CONFIG.stats.laughs = parseInt(document.getElementById("inputStatLaughs").value, 10) || 0;
+      APP_CONFIG.stats.laughsSub = document.getElementById("inputStatLaughsSub").value.trim() || APP_CONFIG.stats.laughsSub;
+
+      APP_CONFIG.vibeMeter.heading = document.getElementById("inputVibeHeading").value.trim() || APP_CONFIG.vibeMeter.heading;
+      APP_CONFIG.vibeMeter.label = document.getElementById("inputVibeLabel").value.trim() || APP_CONFIG.vibeMeter.label;
+      APP_CONFIG.wheelHeading = document.getElementById("inputWheelHeading").value.trim() || APP_CONFIG.wheelHeading;
+      APP_CONFIG.aura.heading = document.getElementById("inputAuraHeading").value.trim() || APP_CONFIG.aura.heading;
+      APP_CONFIG.aura.title = document.getElementById("inputAuraTitle").value.trim() || APP_CONFIG.aura.title;
+      APP_CONFIG.aura.subtitle = document.getElementById("inputAuraSub").value.trim() || APP_CONFIG.aura.subtitle;
+      APP_CONFIG.soundtrack.heading = document.getElementById("inputSoundtrackHeading").value.trim() || APP_CONFIG.soundtrack.heading;
+      APP_CONFIG.soundtrack.songTitle = document.getElementById("inputSongTitle").value.trim() || APP_CONFIG.soundtrack.songTitle;
+      APP_CONFIG.soundtrack.artist = document.getElementById("inputSongArtist").value.trim() || APP_CONFIG.soundtrack.artist;
+      APP_CONFIG.soundtrack.audioUrl = document.getElementById("inputSongUrl").value.trim();
+      APP_CONFIG.awardsHeading = document.getElementById("inputAwardsHeading").value.trim() || APP_CONFIG.awardsHeading;
+      APP_CONFIG.wishesHeading = document.getElementById("inputWishesHeading").value.trim() || APP_CONFIG.wishesHeading;
+
+      APP_CONFIG.letterTitle = document.getElementById("inputLetterTitle").value.trim() || "A Note For You";
+      APP_CONFIG.secretLetter = document.getElementById("inputLetter").value;
+      persistConfig();
+    }
+
+    document.getElementById("openCustomizerBtn").addEventListener("click", openCustomizer);
+    document.getElementById("closeCustomizerBtn").addEventListener("click", () => {
+      saveCustomizerFields();
+      document.getElementById("customizerModal").classList.add("hidden");
+      renderSlide(currentSlide);
+    });
+
+    document.getElementById("copyConfigBtn").addEventListener("click", () => {
+      saveCustomizerFields();
+      const jsonStr = JSON.stringify(APP_CONFIG, null, 2);
+      const ta = document.createElement("textarea");
+      ta.value = jsonStr;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+
+      const btn = document.getElementById("copyConfigBtn");
+      btn.textContent = "Copied!";
+      setTimeout(() => { btn.textContent = "Copy JSON"; }, 1800);
+    });
+
+    document.getElementById("resetConfigBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      APP_CONFIG = JSON.parse(JSON.stringify(DEFAULT_APP_CONFIG));
+      document.getElementById("customizerModal").classList.add("hidden");
+      applyThemeClass();
+      goToSlide(0);
+    });
+
+    window.addEventListener("load", () => {
+      applyThemeClass();
+      initProgressBars();
+      renderSlide(0);
+      slideStartTime = performance.now();
+      requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>
