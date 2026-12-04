@@ -228,6 +228,7 @@
           </button>
           <p id="lockErrorMsg" class="text-[11px] font-bold text-amber-300 min-h-[16px]"></p>
         </form>
+        <p id="cloudSyncBadge" class="text-[10px] text-emerald-300/80 font-semibold"></p>
       </div>
 
       <div class="pb-1 text-[10px] text-white/60 font-medium">
@@ -335,14 +336,14 @@
       <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-1.5">
         <div class="min-w-0">
           <h2 class="font-display text-sm font-bold text-white truncate">Personalize Gift</h2>
-          <p class="text-[10px] text-zinc-400 truncate">Make this Wrapped truly yours</p>
+          <p id="editorSyncStatus" class="text-[10px] text-emerald-300 truncate">Ready to sync</p>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="exportHtmlBtn" title="Save & download HTML file with all your edits" class="px-2.5 py-1.5 rounded-full bg-amber-300 hover:bg-amber-200 text-zinc-950 font-extrabold text-[11px] shadow transition">
-            📥 Export HTML
+          <button id="exportHtmlBtn" title="Download backup HTML file" class="px-2 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-[10px] transition">
+            📥 HTML
           </button>
-          <button id="closeCustomizerBtn" class="px-3.5 py-1.5 rounded-full bg-emerald-400 text-zinc-950 font-extrabold text-[11px] shadow hover:bg-emerald-300 transition">
-            Done
+          <button id="closeCustomizerBtn" class="px-3 py-1.5 rounded-full bg-emerald-400 text-zinc-950 font-extrabold text-[11px] shadow hover:bg-emerald-300 transition">
+            Save &amp; Sync
           </button>
         </div>
       </div>
@@ -353,7 +354,7 @@
           <div class="font-extrabold uppercase tracking-wider text-amber-300 text-[10px]">HOW TO USE</div>
           <p>• Tap the <strong class="text-white">left or right edges</strong> of a slide (or swipe) to move between chapters.</p>
           <p>• Tap <strong class="text-white">Edit</strong> anytime to customize names, titles, stats, awards, wish jar stars, photos, or your secret note.</p>
-          <p>• Tap <strong class="text-white">📥 Export HTML</strong> when finished to save a complete file with all your changes included.</p>
+          <p>• Tap <strong class="text-white">Save &amp; Sync</strong> to update the gift across every device opening this link.</p>
         </div>
 
         <!-- 1. Passcode, Names & Year -->
@@ -555,7 +556,7 @@
         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
             <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-purple-300">9. Jan – Dec Memories</h3>
-            <span class="text-[10px] text-zinc-400">Upload photo or paste URL</span>
+            <span class="text-[10px] text-zinc-400">Uploads to Cloud Storage</span>
           </div>
           <div id="monthEditorList" class="space-y-2.5"></div>
         </div>
@@ -571,12 +572,39 @@
 
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getStorage, ref, uploadString, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
     /**
      * =========================================================================
-     *  SINGLE-BLOCK CONFIGURATION (DEFAULT_APP_CONFIG)
+     *  FIREBASE CONFIG (Paste your project keys here for real-time cross-device sync)
      * =========================================================================
      */
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const hasFirebaseKeys = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+    let db = null;
+    let storage = null;
+
+    if (hasFirebaseKeys) {
+      const fbApp = initializeApp(FIREBASE_CONFIG);
+      db = getFirestore(fbApp);
+      storage = getStorage(fbApp);
+    }
+
+    // Multi-client gift ID from URL query (?gift=client-name)
+    const urlParams = new URLSearchParams(window.location.search);
+    const GIFT_ID = (urlParams.get("gift") || "default").replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 40) || "default";
+
     function createArtSvg(bg1, bg2, accent, motifSvg, label) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
         <defs>
@@ -805,36 +833,92 @@
       ]
     }/*__CONFIG_END__*/;
 
-    // Secret creator override passcode (undisclosed)
+    // Undisclosed creator override passcode
     const CREATOR_OVERRIDE_KEY = "2006";
+    const STORAGE_KEY = "wrapped_2026_cloud_cache_" + GIFT_ID;
 
-    const STORAGE_KEY = "wrapped_2026_cfg_" + btoa(unescape(encodeURIComponent(DEFAULT_APP_CONFIG.recipient + "_" + DEFAULT_APP_CONFIG.accessPassword))).slice(0, 14);
-    let APP_CONFIG = JSON.parse(JSON.stringify(DEFAULT_APP_CONFIG));
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        APP_CONFIG = {
-          ...APP_CONFIG,
-          ...parsed,
-          intro: { ...APP_CONFIG.intro, ...(parsed.intro || {}) },
-          stats: { ...APP_CONFIG.stats, ...(parsed.stats || {}) },
-          vibeMeter: { ...APP_CONFIG.vibeMeter, ...(parsed.vibeMeter || {}) },
-          aura: { ...APP_CONFIG.aura, ...(parsed.aura || {}) },
-          soundtrack: { ...APP_CONFIG.soundtrack, ...(parsed.soundtrack || {}) },
-          awards: Array.isArray(parsed.awards) && parsed.awards.length === 3 ? parsed.awards : APP_CONFIG.awards,
-          wishes2027: Array.isArray(parsed.wishes2027) && parsed.wishes2027.length === 4 ? parsed.wishes2027 : APP_CONFIG.wishes2027
-        };
-      }
-    } catch (e) {
-      console.warn("Could not load saved config:", e);
+    function mergeConfig(base, incoming) {
+      return {
+        ...base,
+        ...incoming,
+        intro: { ...base.intro, ...(incoming.intro || {}) },
+        stats: { ...base.stats, ...(incoming.stats || {}) },
+        vibeMeter: { ...base.vibeMeter, ...(incoming.vibeMeter || {}) },
+        aura: { ...base.aura, ...(incoming.aura || {}) },
+        soundtrack: { ...base.soundtrack, ...(incoming.soundtrack || {}) },
+        awards: Array.isArray(incoming.awards) && incoming.awards.length === 3 ? incoming.awards : base.awards,
+        wishes2027: Array.isArray(incoming.wishes2027) && incoming.wishes2027.length === 4 ? incoming.wishes2027 : base.wishes2027,
+        months: Array.isArray(incoming.months) && incoming.months.length === 12 ? incoming.months : base.months
+      };
     }
 
-    function persistConfig() {
+    let APP_CONFIG = JSON.parse(JSON.stringify(DEFAULT_APP_CONFIG));
+    try {
+      const cached = localStorage.getItem(STORAGE_KEY);
+      if (cached) APP_CONFIG = mergeConfig(APP_CONFIG, JSON.parse(cached));
+    } catch (e) {}
+
+    function cacheLocally() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(APP_CONFIG));
-      } catch (e) {
-        console.warn("Storage quota warning:", e);
+      } catch (e) {}
+    }
+
+    // Load latest gift state from Firestore so any device opening the link sees cloud edits
+    async function loadCloudGift() {
+      const badge = document.getElementById("cloudSyncBadge");
+      if (!hasFirebaseKeys || !db) {
+        badge.textContent = `Gift ID: ${GIFT_ID} • Local Mode`;
+        return;
+      }
+      badge.textContent = `Syncing gift "${GIFT_ID}"...`;
+      try {
+        const snap = await getDoc(doc(db, "wrapped_gifts", GIFT_ID));
+        if (snap.exists()) {
+          APP_CONFIG = mergeConfig(DEFAULT_APP_CONFIG, snap.data());
+          cacheLocally();
+          applyThemeClass();
+          renderSlide(currentSlide);
+        }
+        badge.textContent = `☁️ Live Cloud Sync • ${GIFT_ID}`;
+      } catch (err) {
+        console.warn("Firestore read failed:", err);
+        badge.textContent = `Gift ID: ${GIFT_ID} • Offline Cache`;
+      }
+    }
+
+    // Upload compressed photo to Firebase Storage (with dataUrl fallback if Storage isn't enabled yet)
+    async function uploadPhotoToCloud(monthIdx, dataUrl) {
+      if (!hasFirebaseKeys || !storage || !dataUrl.startsWith("data:")) {
+        return dataUrl;
+      }
+      const imgRef = ref(storage, `wrapped_gifts/${GIFT_ID}/month_${monthIdx}.jpg`);
+      await uploadString(imgRef, dataUrl, "data_url");
+      return await getDownloadURL(imgRef);
+    }
+
+    // Save full config + upload any new data-URL photos to Firebase
+    async function syncConfigToCloud() {
+      cacheLocally();
+      const statusEl = document.getElementById("editorSyncStatus");
+      if (!hasFirebaseKeys || !db) {
+        if (statusEl) statusEl.textContent = "Saved locally (add Firebase keys for cross-device sync)";
+        return;
+      }
+      if (statusEl) statusEl.textContent = "☁️ Uploading photos & syncing...";
+      try {
+        for (let i = 0; i < APP_CONFIG.months.length; i++) {
+          const imgVal = APP_CONFIG.months[i].image;
+          if (imgVal && imgVal.startsWith("data:image/")) {
+            APP_CONFIG.months[i].image = await uploadPhotoToCloud(i, imgVal);
+          }
+        }
+        await setDoc(doc(db, "wrapped_gifts", GIFT_ID), APP_CONFIG);
+        cacheLocally();
+        if (statusEl) statusEl.textContent = "✅ Synced to all devices!";
+      } catch (err) {
+        console.error("Cloud sync error:", err);
+        if (statusEl) statusEl.textContent = "Saved locally (check Firebase rules/config)";
       }
     }
 
@@ -914,7 +998,7 @@
       if (currentSlide === 17) renderSlide(17);
     }
 
-    function toggleMusic() {
+    window.toggleMusic = function() {
       const disc = document.getElementById("vinylDisc");
       const slash = document.getElementById("musicMuteSlash");
 
@@ -928,7 +1012,7 @@
         if (customAudioEl) customAudioEl.pause();
         if (currentSlide === 17) renderSlide(17);
       }
-    }
+    };
 
     function startSynthMelody() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -997,9 +1081,10 @@
     document.getElementById("themeCycleBtn").addEventListener("click", () => {
       const nextIdx = (THEMES.indexOf(APP_CONFIG.theme) + 1) % THEMES.length;
       APP_CONFIG.theme = THEMES[nextIdx];
-      persistConfig();
+      cacheLocally();
       applyThemeClass();
       renderSlide(currentSlide);
+      if (hasFirebaseKeys && db) setDoc(doc(db, "wrapped_gifts", GIFT_ID), APP_CONFIG).catch(() => {});
     });
 
     function triggerBurst(type = "confetti", count = 26) {
@@ -1903,6 +1988,7 @@
       const imgsToLoad = [APP_CONFIG.months[0].image, APP_CONFIG.months[4].image, APP_CONFIG.months[11].image];
       Promise.all(imgsToLoad.map(src => new Promise(resolve => {
         const im = new Image();
+        im.crossOrigin = "anonymous";
         im.onload = () => resolve(im);
         im.onerror = () => resolve(null);
         im.src = src;
@@ -2100,7 +2186,7 @@
         inp.type = "text";
         inp.value = p;
         inp.className = "w-full bg-zinc-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-white text-xs";
-        inp.oninput = () => { APP_CONFIG.wheelPrizes[idx] = inp.value; persistConfig(); };
+        inp.oninput = () => { APP_CONFIG.wheelPrizes[idx] = inp.value; cacheLocally(); };
         wheelEditor.appendChild(inp);
       });
 
@@ -2111,10 +2197,10 @@
         box.className = "bg-zinc-900/75 border border-white/10 rounded-xl p-2.5 space-y-1.5";
         box.innerHTML = `
           <div class="grid grid-cols-4 gap-1.5">
-            <input type="text" value="${aw.emoji.replace(/"/g, '&quot;')}" placeholder="Emoji" oninput="APP_CONFIG.awards[${idx}].emoji = this.value; persistConfig();" class="bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white text-center" />
-            <input type="text" value="${aw.title.replace(/"/g, '&quot;')}" placeholder="Award Title" oninput="APP_CONFIG.awards[${idx}].title = this.value; persistConfig();" class="col-span-3 bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white font-bold" />
+            <input type="text" value="${aw.emoji.replace(/"/g, '&quot;')}" placeholder="Emoji" oninput="APP_CONFIG.awards[${idx}].emoji = this.value; cacheLocally();" class="bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white text-center" />
+            <input type="text" value="${aw.title.replace(/"/g, '&quot;')}" placeholder="Award Title" oninput="APP_CONFIG.awards[${idx}].title = this.value; cacheLocally();" class="col-span-3 bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white font-bold" />
           </div>
-          <input type="text" value="${aw.subtitle.replace(/"/g, '&quot;')}" placeholder="Award Subtitle" oninput="APP_CONFIG.awards[${idx}].subtitle = this.value; persistConfig();" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-zinc-300" />
+          <input type="text" value="${aw.subtitle.replace(/"/g, '&quot;')}" placeholder="Award Subtitle" oninput="APP_CONFIG.awards[${idx}].subtitle = this.value; cacheLocally();" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-zinc-300" />
         `;
         awardsEditor.appendChild(box);
       });
@@ -2126,10 +2212,10 @@
         box.className = "bg-zinc-900/75 border border-white/10 rounded-xl p-2.5 space-y-1.5";
         box.innerHTML = `
           <div class="grid grid-cols-4 gap-1.5">
-            <input type="text" value="${w.emoji.replace(/"/g, '&quot;')}" placeholder="Emoji" oninput="APP_CONFIG.wishes2027[${idx}].emoji = this.value; persistConfig();" class="bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white text-center" />
-            <input type="text" value="${w.title.replace(/"/g, '&quot;')}" placeholder="Wish Title" oninput="APP_CONFIG.wishes2027[${idx}].title = this.value; persistConfig();" class="col-span-3 bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white font-bold" />
+            <input type="text" value="${w.emoji.replace(/"/g, '&quot;')}" placeholder="Emoji" oninput="APP_CONFIG.wishes2027[${idx}].emoji = this.value; cacheLocally();" class="bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white text-center" />
+            <input type="text" value="${w.title.replace(/"/g, '&quot;')}" placeholder="Wish Title" oninput="APP_CONFIG.wishes2027[${idx}].title = this.value; cacheLocally();" class="col-span-3 bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white font-bold" />
           </div>
-          <input type="text" value="${w.detail.replace(/"/g, '&quot;')}" placeholder="Wish Detail" oninput="APP_CONFIG.wishes2027[${idx}].detail = this.value; persistConfig();" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-zinc-300" />
+          <input type="text" value="${w.detail.replace(/"/g, '&quot;')}" placeholder="Wish Detail" oninput="APP_CONFIG.wishes2027[${idx}].detail = this.value; cacheLocally();" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-zinc-300" />
         `;
         wishesEditor.appendChild(box);
       });
@@ -2152,9 +2238,9 @@
               <span class="text-[11px] font-extrabold text-amber-300">${m.month}</span>
               <button onclick="jumpToMonthFromEditor(${idx})" class="text-[10px] text-emerald-400 underline">Preview</button>
             </div>
-            <input type="text" value="${m.title.replace(/"/g, '&quot;')}" oninput="APP_CONFIG.months[${idx}].title = this.value; persistConfig();" class="w-full bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-xs text-white font-bold" />
-            <input type="text" placeholder="Or paste image URL..." oninput="if(this.value.trim()){ APP_CONFIG.months[${idx}].image = this.value.trim(); document.getElementById('editorThumb-${idx}').src = this.value.trim(); persistConfig(); }" class="w-full bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-[10px] text-zinc-400" />
-            <textarea rows="2" oninput="APP_CONFIG.months[${idx}].caption = this.value; persistConfig();" class="w-full bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-[11px] text-zinc-300">${m.caption}</textarea>
+            <input type="text" value="${m.title.replace(/"/g, '&quot;')}" oninput="APP_CONFIG.months[${idx}].title = this.value; cacheLocally();" class="w-full bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-xs text-white font-bold" />
+            <input type="text" placeholder="Or paste image URL..." oninput="if(this.value.trim()){ APP_CONFIG.months[${idx}].image = this.value.trim(); document.getElementById('editorThumb-${idx}').src = this.value.trim(); cacheLocally(); }" class="w-full bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-[10px] text-zinc-400" />
+            <textarea rows="2" oninput="APP_CONFIG.months[${idx}].caption = this.value; cacheLocally();" class="w-full bg-zinc-950 border border-white/10 rounded-lg px-2 py-1 text-[11px] text-zinc-300">${m.caption}</textarea>
           </div>
         `;
         list.appendChild(row);
@@ -2176,7 +2262,7 @@
         APP_CONFIG.months[monthIndex].image = compressedDataUrl;
         const thumb = document.getElementById(`editorThumb-${monthIndex}`);
         if (thumb) thumb.src = compressedDataUrl;
-        persistConfig();
+        cacheLocally();
         if (status) {
           status.textContent = "Saved ✓";
           setTimeout(() => { status.textContent = "Upload"; status.classList.add("opacity-0"); }, 1200);
@@ -2187,13 +2273,14 @@
       }
     };
 
-    window.jumpToMonthFromEditor = function(monthIndex) {
-      saveCustomizerFields();
+    window.jumpToMonthFromEditor = async function(monthIndex) {
+      collectCustomizerFields();
+      await syncConfigToCloud();
       document.getElementById("customizerModal").classList.add("hidden");
       goToSlide(monthIndex + 3);
     };
 
-    function saveCustomizerFields() {
+    function collectCustomizerFields() {
       const pwd = document.getElementById("inputPassword").value.trim();
       APP_CONFIG.accessPassword = pwd || "2026";
       const yr = document.getElementById("inputYear").value.trim();
@@ -2239,11 +2326,11 @@
 
       APP_CONFIG.letterTitle = document.getElementById("inputLetterTitle").value.trim() || "A Note For You";
       APP_CONFIG.secretLetter = document.getElementById("inputLetter").value;
-      persistConfig();
+      cacheLocally();
     }
 
     document.getElementById("exportHtmlBtn").addEventListener("click", () => {
-      saveCustomizerFields();
+      collectCustomizerFields();
       const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
       const startMarker = "/*__CONFIG_START__*/";
       const endMarker = "/*__CONFIG_END__*/";
@@ -2251,10 +2338,9 @@
       const endIdx = rawHtml.indexOf(endMarker);
 
       if (startIdx !== -1 && endIdx !== -1) {
-        const serializedConfig = JSON.stringify(APP_CONFIG, null, 2);
         const finalHtml =
           rawHtml.slice(0, startIdx + startMarker.length) +
-          serializedConfig +
+          JSON.stringify(APP_CONFIG, null, 2) +
           rawHtml.slice(endIdx);
 
         const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
@@ -2264,32 +2350,31 @@
         a.download = "index.html";
         a.click();
         URL.revokeObjectURL(url);
-
-        const btn = document.getElementById("exportHtmlBtn");
-        btn.textContent = "Exported ✓";
-        setTimeout(() => { btn.textContent = "📥 Export HTML"; }, 2200);
       }
     });
 
     document.getElementById("openCustomizerBtn").addEventListener("click", openCustomizer);
-    document.getElementById("closeCustomizerBtn").addEventListener("click", () => {
-      saveCustomizerFields();
+    document.getElementById("closeCustomizerBtn").addEventListener("click", async () => {
+      collectCustomizerFields();
+      await syncConfigToCloud();
       document.getElementById("customizerModal").classList.add("hidden");
       renderSlide(currentSlide);
     });
 
-    document.getElementById("resetConfigBtn").addEventListener("click", () => {
+    document.getElementById("resetConfigBtn").addEventListener("click", async () => {
       localStorage.removeItem(STORAGE_KEY);
       APP_CONFIG = JSON.parse(JSON.stringify(DEFAULT_APP_CONFIG));
+      await syncConfigToCloud();
       document.getElementById("customizerModal").classList.add("hidden");
       applyThemeClass();
       goToSlide(0);
     });
 
-    window.addEventListener("load", () => {
+    window.addEventListener("load", async () => {
       applyThemeClass();
       initProgressBars();
       renderSlide(0);
+      await loadCloudGift();
       slideStartTime = performance.now();
       requestAnimationFrame(tick);
     });
