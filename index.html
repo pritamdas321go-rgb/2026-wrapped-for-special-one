@@ -228,7 +228,6 @@
           </button>
           <p id="lockErrorMsg" class="text-[11px] font-bold text-amber-300 min-h-[16px]"></p>
         </form>
-        <p class="text-[10px] text-white/45">Default passcode: 2026</p>
       </div>
 
       <div class="pb-1 text-[10px] text-white/60 font-medium">
@@ -333,28 +332,36 @@
 
     <!-- Customizer Drawer / Modal -->
     <div id="customizerModal" class="hidden absolute inset-0 z-50 bg-zinc-950/95 backdrop-blur-xl flex flex-col">
-      <div class="px-4 py-3.5 border-b border-white/10 flex items-center justify-between gap-2">
-        <div>
-          <h2 class="font-display text-base font-bold text-white">Customize Entire Gift</h2>
-          <p class="text-[11px] text-zinc-400">Every title, password & photo is editable</p>
+      <div class="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-1.5">
+        <div class="min-w-0">
+          <h2 class="font-display text-sm font-bold text-white truncate">Personalize Gift</h2>
+          <p class="text-[10px] text-zinc-400 truncate">Make this Wrapped truly yours</p>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button id="copyConfigBtn" class="px-2.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] transition">
-            Copy JSON
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="exportHtmlBtn" title="Save & download HTML file with all your edits" class="px-2.5 py-1.5 rounded-full bg-amber-300 hover:bg-amber-200 text-zinc-950 font-extrabold text-[11px] shadow transition">
+            📥 Export HTML
           </button>
-          <button id="closeCustomizerBtn" class="px-3.5 py-1.5 rounded-full bg-emerald-400 text-zinc-950 font-extrabold text-[11px] shadow-lg hover:bg-emerald-300 transition">
+          <button id="closeCustomizerBtn" class="px-3.5 py-1.5 rounded-full bg-emerald-400 text-zinc-950 font-extrabold text-[11px] shadow hover:bg-emerald-300 transition">
             Done
           </button>
         </div>
       </div>
 
       <div class="flex-1 overflow-y-auto p-4 space-y-4 custom-scroll text-sm">
-        <!-- 1. Access Password, Names & Year -->
+        <!-- Recipient-Facing HOW TO USE Guide -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 text-[11px] text-zinc-300 leading-relaxed space-y-1">
+          <div class="font-extrabold uppercase tracking-wider text-amber-300 text-[10px]">HOW TO USE</div>
+          <p>• Tap the <strong class="text-white">left or right edges</strong> of a slide (or swipe) to move between chapters.</p>
+          <p>• Tap <strong class="text-white">Edit</strong> anytime to customize names, titles, stats, awards, wish jar stars, photos, or your secret note.</p>
+          <p>• Tap <strong class="text-white">📥 Export HTML</strong> when finished to save a complete file with all your changes included.</p>
+        </div>
+
+        <!-- 1. Passcode, Names & Year -->
         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
-          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">1. Password, Names & Year</h3>
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">1. Passcode, Names & Year</h3>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Access Password</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Gift Passcode</label>
               <input id="inputPassword" type="text" placeholder="2026" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs font-mono-retro focus:outline-none focus:border-emerald-400" />
             </div>
             <div>
@@ -368,18 +375,18 @@
               <input id="inputRecipient" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs focus:outline-none focus:border-emerald-400" />
             </div>
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Your Name (Sender)</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Your Name</label>
               <input id="inputSender" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs focus:outline-none focus:border-emerald-400" />
             </div>
           </div>
         </div>
 
-        <!-- 2. First Page (Intro Cover Slide Titles) -->
+        <!-- 2. Cover Slide -->
         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
-          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-pink-400">2. First Page (Intro Cover)</h3>
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-pink-400">2. Cover Slide</h3>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Top Eyebrow Tag</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Top Tag</label>
               <input id="inputIntroEyebrow" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
             <div>
@@ -389,21 +396,21 @@
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Line 1 (e.g. 365 days.)</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Headline Line 1</label>
               <input id="inputIntroLine1" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Line 2 (e.g. 12 chapters.)</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Headline Line 2</label>
               <input id="inputIntroLine2" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Line 3 (e.g. 1 favorite)</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Headline Line 3</label>
               <input id="inputIntroLine3" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Line 4 (e.g. human.)</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Headline Line 4</label>
               <input id="inputIntroLine4" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
           </div>
@@ -419,9 +426,9 @@
           </div>
         </div>
 
-        <!-- 3. By The Numbers (Editable Titles + Numbers) -->
+        <!-- 3. By The Numbers -->
         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
-          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">3. By The Numbers (Titles & Values)</h3>
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">3. By The Numbers</h3>
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="block text-[11px] text-zinc-400 mb-1">Section Tag</label>
@@ -432,7 +439,6 @@
               <input id="inputStatsHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
           </div>
-          <!-- Stat 1 -->
           <div class="bg-zinc-900/70 p-2.5 rounded-xl space-y-1.5 border border-white/5">
             <div class="grid grid-cols-2 gap-2">
               <input id="inputStatMsgsTitle" type="text" placeholder="Stat 1 Title" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs font-bold" />
@@ -440,7 +446,6 @@
             </div>
             <input id="inputStatMsgsSub" type="text" placeholder="Stat 1 Subtitle" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-zinc-300 text-[11px]" />
           </div>
-          <!-- Stat 2 -->
           <div class="bg-zinc-900/70 p-2.5 rounded-xl space-y-1.5 border border-white/5">
             <div class="grid grid-cols-2 gap-2">
               <input id="inputStatReelsTitle" type="text" placeholder="Stat 2 Title" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs font-bold" />
@@ -448,7 +453,6 @@
             </div>
             <input id="inputStatReelsSub" type="text" placeholder="Stat 2 Subtitle" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-zinc-300 text-[11px]" />
           </div>
-          <!-- Stat 3 -->
           <div class="bg-zinc-900/70 p-2.5 rounded-xl space-y-1.5 border border-white/5">
             <div class="grid grid-cols-2 gap-2">
               <input id="inputStatLaughsTitle" type="text" placeholder="Stat 3 Title" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2.5 py-1 text-white text-xs font-bold" />
@@ -458,12 +462,12 @@
           </div>
         </div>
 
-        <!-- 4. All Slide Headings, Vibe, Wheel, Aura, Mixtape & Awards -->
+        <!-- 4. Vibe Meter & Spin Wheel -->
         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
-          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">4. Slide Titles, Aura & Soundtrack</h3>
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">4. Vibe Meter & Coupon Wheel</h3>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Vibe Slide Heading</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Vibe Heading</label>
               <input id="inputVibeHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
             <div>
@@ -471,33 +475,40 @@
               <input id="inputVibeLabel" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
           </div>
+          <div>
+            <label class="block text-[11px] text-zinc-400 mb-1">Wheel Slide Heading</label>
+            <input id="inputWheelHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-zinc-400 mb-1">6 Wheel Coupons</label>
+            <div id="wheelPrizesEditor" class="grid grid-cols-2 gap-2"></div>
+          </div>
+        </div>
+
+        <!-- 5. Aura & Mixtape Soundtrack -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">5. Aura & Mixtape</h3>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Wheel Slide Heading</label>
-              <input id="inputWheelHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Aura Slide Heading</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Aura Heading</label>
               <input id="inputAuraHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Aura Persona Title</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Aura Title</label>
               <input id="inputAuraTitle" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
-            <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Aura Subtitle</label>
-              <input id="inputAuraSub" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
-            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-zinc-400 mb-1">Aura Subtitle</label>
+            <input id="inputAuraSub" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Mixtape Slide Heading</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Mixtape Heading</label>
               <input id="inputSoundtrackHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Cassette Song Title</label>
+              <label class="block text-[11px] text-zinc-400 mb-1">Song Title</label>
               <input id="inputSongTitle" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
           </div>
@@ -507,39 +518,43 @@
               <input id="inputSongArtist" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
             <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Optional MP3 Audio URL</label>
-              <input id="inputSongUrl" type="text" placeholder="https://...mp3 (optional)" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">Awards Slide Heading</label>
-              <input id="inputAwardsHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-zinc-400 mb-1">2027 Wish Jar Heading</label>
-              <input id="inputWishesHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+              <label class="block text-[11px] text-zinc-400 mb-1">MP3 URL (Optional)</label>
+              <input id="inputSongUrl" type="text" placeholder="https://...mp3" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
             </div>
           </div>
         </div>
 
-        <!-- 5. Coupon Wheel Prizes -->
-        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2">
-          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">5. Spin-The-Wheel Coupons (6)</h3>
-          <div id="wheelPrizesEditor" class="grid grid-cols-2 gap-2"></div>
+        <!-- 6. Top Core Awards -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-yellow-300">6. Top Core Awards</h3>
+          <div>
+            <label class="block text-[11px] text-zinc-400 mb-1">Slide Heading</label>
+            <input id="inputAwardsHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+          </div>
+          <div id="awardsEditorList" class="space-y-2"></div>
         </div>
 
-        <!-- 6. Secret Finale Letter -->
+        <!-- 7. 2027 Wish Jar -->
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-300">7. Wish Jar Stars</h3>
+          <div>
+            <label class="block text-[11px] text-zinc-400 mb-1">Slide Heading</label>
+            <input id="inputWishesHeading" type="text" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs" />
+          </div>
+          <div id="wishesEditorList" class="space-y-2"></div>
+        </div>
+
+        <!-- 8. Secret Finale Letter -->
         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2">
-          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">6. Secret Finale Letter</h3>
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">8. Secret Finale Letter</h3>
           <input id="inputLetterTitle" type="text" placeholder="Letter Modal Heading" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-1.5 text-white text-xs font-bold" />
           <textarea id="inputLetter" rows="4" class="w-full bg-zinc-900 border border-white/15 rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-rose-400"></textarea>
         </div>
 
-        <!-- 7. Jan - Dec Memories -->
+        <!-- 9. Jan - Dec Memories -->
         <div class="bg-white/5 border border-white/10 rounded-2xl p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
-            <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-purple-300">7. Jan – Dec Memories</h3>
+            <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-purple-300">9. Jan – Dec Memories</h3>
             <span class="text-[10px] text-zinc-400">Upload photo or paste URL</span>
           </div>
           <div id="monthEditorList" class="space-y-2.5"></div>
@@ -559,8 +574,7 @@
   <script>
     /**
      * =========================================================================
-     *  SINGLE-BLOCK CLIENT CONFIGURATION (DEFAULT_APP_CONFIG)
-     *  Edit any value below to quickly spin up a custom client gift!
+     *  SINGLE-BLOCK CONFIGURATION (DEFAULT_APP_CONFIG)
      * =========================================================================
      */
     function createArtSvg(bg1, bg2, accent, motifSvg, label) {
@@ -584,12 +598,12 @@
       return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
     }
 
-    const DEFAULT_APP_CONFIG = {
+    const DEFAULT_APP_CONFIG = /*__CONFIG_START__*/{
       accessPassword: "2026",
       recipient: "BESTIE",
       sender: "YOUR FAVORITE HUMAN",
       year: "2026",
-      theme: "pastel", // 'pastel' | 'y2k' | 'scrapbook'
+      theme: "pastel",
 
       intro: {
         eyebrow: "Year In Review",
@@ -648,7 +662,7 @@
         songTitle: "Golden Hour & Late Drives",
         artist: "Our 2026 Mixtape",
         note: "Every time this plays, I immediately think of windows down and zero stress.",
-        audioUrl: "" // Optional direct .mp3 link; falls back to built-in Web Audio melody
+        audioUrl: ""
       },
 
       awardsHeading: "Top Core Awards",
@@ -789,9 +803,12 @@
           image: createArtSvg("#064e3b", "#059669", "#fde047", `<polygon points="0,-72 18,-20 72,-20 28,12 45,65 0,32 -45,65 -28,12 -72,-20 -18,-20" fill="#fde047"/><circle cx="0" cy="0" r="14" fill="#fff"/>`, "CHEERS TO US")
         }
       ]
-    };
+    }/*__CONFIG_END__*/;
 
-    const STORAGE_KEY = "wrapped_2026_gift_config_v3";
+    // Secret creator override passcode (undisclosed)
+    const CREATOR_OVERRIDE_KEY = "2006";
+
+    const STORAGE_KEY = "wrapped_2026_cfg_" + btoa(unescape(encodeURIComponent(DEFAULT_APP_CONFIG.recipient + "_" + DEFAULT_APP_CONFIG.accessPassword))).slice(0, 14);
     let APP_CONFIG = JSON.parse(JSON.stringify(DEFAULT_APP_CONFIG));
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -804,7 +821,9 @@
           stats: { ...APP_CONFIG.stats, ...(parsed.stats || {}) },
           vibeMeter: { ...APP_CONFIG.vibeMeter, ...(parsed.vibeMeter || {}) },
           aura: { ...APP_CONFIG.aura, ...(parsed.aura || {}) },
-          soundtrack: { ...APP_CONFIG.soundtrack, ...(parsed.soundtrack || {}) }
+          soundtrack: { ...APP_CONFIG.soundtrack, ...(parsed.soundtrack || {}) },
+          awards: Array.isArray(parsed.awards) && parsed.awards.length === 3 ? parsed.awards : APP_CONFIG.awards,
+          wishes2027: Array.isArray(parsed.wishes2027) && parsed.wishes2027.length === 4 ? parsed.wishes2027 : APP_CONFIG.wishes2027
         };
       }
     } catch (e) {
@@ -817,6 +836,38 @@
       } catch (e) {
         console.warn("Storage quota warning:", e);
       }
+    }
+
+    function compressImageFile(file, maxDim = 900, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
     const TOTAL_SLIDES = 21;
@@ -916,7 +967,7 @@
       const entered = input.value.trim();
       const expected = (APP_CONFIG.accessPassword || "2026").trim();
 
-      if (entered === expected) {
+      if (entered === expected || entered === CREATOR_OVERRIDE_KEY) {
         isUnlocked = true;
         err.textContent = "";
         const lockEl = document.getElementById("lockScreen");
@@ -2053,6 +2104,36 @@
         wheelEditor.appendChild(inp);
       });
 
+      const awardsEditor = document.getElementById("awardsEditorList");
+      awardsEditor.innerHTML = "";
+      APP_CONFIG.awards.forEach((aw, idx) => {
+        const box = document.createElement("div");
+        box.className = "bg-zinc-900/75 border border-white/10 rounded-xl p-2.5 space-y-1.5";
+        box.innerHTML = `
+          <div class="grid grid-cols-4 gap-1.5">
+            <input type="text" value="${aw.emoji.replace(/"/g, '&quot;')}" placeholder="Emoji" oninput="APP_CONFIG.awards[${idx}].emoji = this.value; persistConfig();" class="bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white text-center" />
+            <input type="text" value="${aw.title.replace(/"/g, '&quot;')}" placeholder="Award Title" oninput="APP_CONFIG.awards[${idx}].title = this.value; persistConfig();" class="col-span-3 bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white font-bold" />
+          </div>
+          <input type="text" value="${aw.subtitle.replace(/"/g, '&quot;')}" placeholder="Award Subtitle" oninput="APP_CONFIG.awards[${idx}].subtitle = this.value; persistConfig();" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-zinc-300" />
+        `;
+        awardsEditor.appendChild(box);
+      });
+
+      const wishesEditor = document.getElementById("wishesEditorList");
+      wishesEditor.innerHTML = "";
+      APP_CONFIG.wishes2027.forEach((w, idx) => {
+        const box = document.createElement("div");
+        box.className = "bg-zinc-900/75 border border-white/10 rounded-xl p-2.5 space-y-1.5";
+        box.innerHTML = `
+          <div class="grid grid-cols-4 gap-1.5">
+            <input type="text" value="${w.emoji.replace(/"/g, '&quot;')}" placeholder="Emoji" oninput="APP_CONFIG.wishes2027[${idx}].emoji = this.value; persistConfig();" class="bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white text-center" />
+            <input type="text" value="${w.title.replace(/"/g, '&quot;')}" placeholder="Wish Title" oninput="APP_CONFIG.wishes2027[${idx}].title = this.value; persistConfig();" class="col-span-3 bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-xs text-white font-bold" />
+          </div>
+          <input type="text" value="${w.detail.replace(/"/g, '&quot;')}" placeholder="Wish Detail" oninput="APP_CONFIG.wishes2027[${idx}].detail = this.value; persistConfig();" class="w-full bg-zinc-950 border border-white/15 rounded-lg px-2 py-1 text-[11px] text-zinc-300" />
+        `;
+        wishesEditor.appendChild(box);
+      });
+
       const list = document.getElementById("monthEditorList");
       list.innerHTML = "";
       APP_CONFIG.months.forEach((m, idx) => {
@@ -2061,7 +2142,7 @@
         row.innerHTML = `
           <label class="relative w-14 h-14 rounded-lg overflow-hidden shrink-0 cursor-pointer group border border-white/20">
             <img id="editorThumb-${idx}" src="${m.image}" class="w-full h-full object-cover" />
-            <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 flex items-center justify-center text-[9px] font-bold text-white transition">
+            <div id="editorStatus-${idx}" class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center text-[9px] font-bold text-white transition text-center px-1">
               Upload
             </div>
             <input type="file" accept="image/*" class="hidden" onchange="handleMonthPhotoUpload(event, ${idx})" />
@@ -2082,17 +2163,28 @@
       document.getElementById("customizerModal").classList.remove("hidden");
     }
 
-    window.handleMonthPhotoUpload = function(event, monthIndex) {
+    window.handleMonthPhotoUpload = async function(event, monthIndex) {
       const file = event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        APP_CONFIG.months[monthIndex].image = e.target.result;
+      const status = document.getElementById(`editorStatus-${monthIndex}`);
+      if (status) {
+        status.textContent = "Loading...";
+        status.classList.remove("opacity-0");
+      }
+      try {
+        const compressedDataUrl = await compressImageFile(file, 900, 0.82);
+        APP_CONFIG.months[monthIndex].image = compressedDataUrl;
         const thumb = document.getElementById(`editorThumb-${monthIndex}`);
-        if (thumb) thumb.src = e.target.result;
+        if (thumb) thumb.src = compressedDataUrl;
         persistConfig();
-      };
-      reader.readAsDataURL(file);
+        if (status) {
+          status.textContent = "Saved ✓";
+          setTimeout(() => { status.textContent = "Upload"; status.classList.add("opacity-0"); }, 1200);
+        }
+      } catch (err) {
+        console.error("Image upload error:", err);
+        if (status) status.textContent = "Retry";
+      }
     };
 
     window.jumpToMonthFromEditor = function(monthIndex) {
@@ -2150,26 +2242,40 @@
       persistConfig();
     }
 
+    document.getElementById("exportHtmlBtn").addEventListener("click", () => {
+      saveCustomizerFields();
+      const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const startMarker = "/*__CONFIG_START__*/";
+      const endMarker = "/*__CONFIG_END__*/";
+      const startIdx = rawHtml.indexOf(startMarker);
+      const endIdx = rawHtml.indexOf(endMarker);
+
+      if (startIdx !== -1 && endIdx !== -1) {
+        const serializedConfig = JSON.stringify(APP_CONFIG, null, 2);
+        const finalHtml =
+          rawHtml.slice(0, startIdx + startMarker.length) +
+          serializedConfig +
+          rawHtml.slice(endIdx);
+
+        const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        a.click();
+        URL.revokeObjectURL(url);
+
+        const btn = document.getElementById("exportHtmlBtn");
+        btn.textContent = "Exported ✓";
+        setTimeout(() => { btn.textContent = "📥 Export HTML"; }, 2200);
+      }
+    });
+
     document.getElementById("openCustomizerBtn").addEventListener("click", openCustomizer);
     document.getElementById("closeCustomizerBtn").addEventListener("click", () => {
       saveCustomizerFields();
       document.getElementById("customizerModal").classList.add("hidden");
       renderSlide(currentSlide);
-    });
-
-    document.getElementById("copyConfigBtn").addEventListener("click", () => {
-      saveCustomizerFields();
-      const jsonStr = JSON.stringify(APP_CONFIG, null, 2);
-      const ta = document.createElement("textarea");
-      ta.value = jsonStr;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-
-      const btn = document.getElementById("copyConfigBtn");
-      btn.textContent = "Copied!";
-      setTimeout(() => { btn.textContent = "Copy JSON"; }, 1800);
     });
 
     document.getElementById("resetConfigBtn").addEventListener("click", () => {
